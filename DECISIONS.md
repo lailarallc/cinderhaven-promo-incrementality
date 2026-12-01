@@ -1141,6 +1141,29 @@ as the headline. The mediocre middle is the honest denominator.
 - **Do not:** cut error by any truth-derived feature without the aggregation
   floor and the schema label.
 
+### 2026-12-01 — Whole-book truth totals may be published; event-level truth never.
+
+- **Decision:** The accuracy page shows two whole-book truth figures: the share
+  of events that lost money (0.6334) and the median true ROI (0.7307), over
+  5,493 events with `accrued_cost > 0`, seed 42. They are **quoted from the data
+  package's locked FIGURES.md** (v0.7.0, ff596fe) with that provenance on the
+  page, in `web/src/lib/lockedFigures.js`. `accuracy.json` is unchanged.
+  Event-level truth, and anything reconstructable to it, is never published.
+- **Why quoted, not computed:** reproducing them needs the package's per-row
+  cause tag. The dip and the sibling transfer fall in weeks and SKUs with no
+  observed `promo_id`, so the observed-`promo_id` attribution that
+  accuracy-spec §11.1 requires drops them. On seed 42 that rule reads 0.4307
+  and 1.1486, which flatters the book. Computing the true figures in
+  `accuracy.py` would mean reading the cause tag §11.1 bans; quoting the
+  upstream figures leaves the spec, the gate and `accuracy.py` untouched.
+- **Drift guard:** `tests/test_locked_figures.py` recomputes both figures from
+  the pinned package (in `tests/`, outside the gate) and fails if the quoted
+  values drift. Bump them with the pin.
+- **Scope:** the accuracy page. Requested by Shawn 2026-12-01 so the blog post
+  "A Trade Promotion ROI Calculator Is Only as Good as Its Baseline" can cite them.
+- **Do not:** add truth values to `accuracy.json`, or publish any truth figure
+  finer than the whole book.
+
 ---
 
 ## Visualization

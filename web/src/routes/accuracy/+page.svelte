@@ -8,6 +8,7 @@
 	// one module that reads truth and publishes error metrics only — never truth.
 	import accuracy from '$lib/data/accuracy.json';
 	import { retailerLabel } from '$lib/displayLabels.js';
+	import { lockedTruth } from '$lib/lockedFigures.js';
 
 	const { methods, stories } = accuracy;
 	const m0 = methods.method0.headline;
@@ -163,6 +164,23 @@
 			follow, both honest: the true promo book is worse than either method shows, and a
 			better baseline is not automatically a better-calibrated one. A demonstration
 			engineered to make the naive method lose would show neither.
+		</p>
+
+		<h3 class="truth-title">The true promo book, from the data package</h3>
+		<p class="read ll-measure">
+			Against ground truth, {(100 * lockedTruth.share_lost_money).toFixed(1)}% of
+			promotions lost money, and the median promotion returned
+			${lockedTruth.median_roi.toFixed(2)} of net incremental margin per dollar of trade
+			spend. Scope: all {count(lockedTruth.n_events)} events with accrued trade spend
+			above zero, phantom events included; ROI is true net incremental margin (lift, less
+			the post-promotion dip, plus transfer between sibling products) divided by
+			<code>accrued_cost</code>.
+		</p>
+		<p class="excluded ll-measure">
+			These two figures are quoted, not computed here: they come from the data package's
+			locked FIGURES.md (v{lockedTruth.package_version}, commit
+			{lockedTruth.package_commit}, seed {lockedTruth.seed}). They are whole-book totals;
+			no event-level truth is published.
 		</p>
 	</section>
 
@@ -561,7 +579,8 @@
 	.regime {
 		margin-top: var(--ll-space-lg);
 	}
-	.regime h3 {
+	.regime h3,
+	.truth-title {
 		font-family: var(--ll-serif);
 		font-weight: 700;
 		font-size: 18px;
