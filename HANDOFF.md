@@ -833,3 +833,13 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** Live. CI passed on 93112b6, and the new test ran and passed there (1 passed). All 95 tests passed locally before the push. The live accuracy page still shows 63.3%, $0.73 and 5,493, checked by fetch, not in a browser. The main checkout is behind GitHub.
 
 **Next:** (1) The page says "phantom events included"; "phantom events with trade spend" is exact. (2) Carried: the 2026-09-23 CRITICAL cost/coverage mismatch in `common.assemble`. /improve review due 2026-12-22.
+
+## 2026-12-03 (later) — old rule wording found elsewhere
+
+**Started from:** the previous entry said the README and page text were not searched.
+
+**Did:** Searched all tracked files except this one, read-only. The README and the visible page text do not use the old rule wording.
+
+**State:** No rule or code changed. Two lines still say it the old way: PLAN.md line 386 ("No published artifact contains truth values") and the comment at `web/src/routes/accuracy/+page.svelte` line 8 ("never truth"). The "never truth values" lines in accuracy.py and the tests describe accuracy.json, which is still correct.
+
+**Next:** Reword those two lines if Shawn wants. The earlier Next items still stand.
