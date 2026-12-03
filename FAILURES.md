@@ -342,4 +342,20 @@ upstream "suspect the measurement" rule.
 **Tags:** rounding, cross-view-consistency, artifact-converter, anatomy, scorecard,
 display-layer, determinism
 
+## 2026-12-01 - Whole-book truth cannot be computed from observed promo_id
+
+**What we tried:** summing true lift, dip and transfer by each row's observed `promo_id`, the rule accuracy-spec 11.1 requires.
+
+**Why it failed:** it gave 0.4307 and 1.1486; the data package's locked figures are 0.6334 and 0.7307 (seed 42). The likely cause is that dips and sibling transfers fall on rows with no observed `promo_id`. That cause was not tested separately.
+
+**What we tried instead:** quoted the data package's figures with their source, and added a test that recomputes them with the package's cause tag.
+
+**Lesson:** row attribution that works for scoring an estimate on its own rows does not give whole-event truth.
+
+**Status:** Resolved; see DECISIONS 2026-12-01.
+
+**Tags:** truth, attribution, promo_id, accuracy-spec
+
+---
+
 [New entries get added here, most recent at the top]

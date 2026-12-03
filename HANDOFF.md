@@ -813,3 +813,13 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Nothing blocking. Carried: the 2026-09-23 CRITICAL cost/coverage mismatch in
 `common.assemble`. Platform nit (not this repo): RET-REGIONAL "Regional Group" →
 "regional grocer group" in the platform's `retailer_display_labels.json`; re-vendor after.
+
+## 2026-12-03 15:30 (covers work done 2026-12-01)
+
+**Started from:** request to publish two whole-book truth figures so a blog post could cite them.
+
+**Did:** Found that `accuracy.py` could not compute them without reading the cause tag that accuracy-spec 11.1 bans, and stopped. With Shawn's approval, the accuracy page quotes the data package's locked figures instead: 63.3%, $0.73, 5,493 events (3ce2000). Added `tests/test_locked_figures.py`, which recomputes them. Fast-forwarded main and deployed. Worktree and branch removed. Siblings: one page section, one figures file; no other page shows these figures.
+
+**State:** Live page shows all three figures. 95 tests passed before a last CSS-only edit; the site was rebuilt after it and CI passed. The 5,493 are 5,216 executed, 154 unplanned and 123 phantom events. The other 126 phantom events have no spend and are not counted. The drift test was not shown to fail on purpose. The main checkout is one commit behind GitHub.
+
+**Next:** (1) Two rules still say no truth value is ever published: CLAUDE.md ("They may never carry truth values") and accuracy-spec section 7. The DECISIONS entry of 2026-12-01 allows whole-book totals on the page, so decide whether to amend the wording of both. (2) The page says "phantom events included"; say "phantom events with trade spend" to be exact. (3) CI does not run `test_locked_figures.py` (only truth gate, import ban and data contract), so the drift guard works only when tests are run by hand; decide whether to add it to CI. (4) Carried: the 2026-09-23 CRITICAL cost/coverage mismatch in `common.assemble`.
