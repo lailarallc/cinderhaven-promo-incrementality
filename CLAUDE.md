@@ -137,11 +137,10 @@ them invalidates the deliverable.
   while its own AST stays clean and the gate passes. The gate alone does not
   establish blindness.
 
-### Nothing published contains truth — including in its labels
+### Row-level truth is never published — including in its labels
 
-- Artifacts written for the front end may carry **error metrics derived from
-  truth**. They may never carry **truth values**. The accuracy artifact's
-  schema is asserted by a test.
+- Summary accuracy figures may be published. Row-level truth is never published.
+  The accuracy artifact's schema is asserted by a test.
 - `.gitignore` does not cover this. It excludes `.cache/` and `*.parquet`, so
   the quarantined table cannot reach git — but the accuracy module writes an
   artifact into the site's published data directory by design. This repo will

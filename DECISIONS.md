@@ -1115,9 +1115,10 @@ as the headline. The mediocre middle is the honest denominator.
 
 ### 2026-08-17 — Published artifacts carry error metrics, never truth — including in their labels.
 
-- **Decision:** Artifacts written for the front end may contain **error
-  metrics derived from truth**. They may never contain **truth values**. The
-  accuracy artifact's schema is asserted by a test.
+- **Decision:** ~~Artifacts written for the front end may contain **error
+  metrics derived from truth**. They may never contain **truth values**.~~
+  (Reworded 2026-12-03, see that entry.) The accuracy artifact's schema is
+  asserted by a test.
 - **Why `.gitignore` does not cover this:** the ignore file correctly excludes
   `.cache/` and `*.parquet`, so the quarantined truth table cannot reach git.
   But the accuracy module *writes* a precomputed artifact — `accuracy.json` or
@@ -1163,6 +1164,20 @@ as the headline. The mediocre middle is the honest denominator.
   "A Trade Promotion ROI Calculator Is Only as Good as Its Baseline" can cite them.
 - **Do not:** add truth values to `accuracy.json`, or publish any truth figure
   finer than the whole book.
+
+### 2026-12-03 — Summary accuracy figures may be published. Row-level truth is never published.
+
+- **Decision:** This wording replaces "never carry truth values" in CLAUDE.md and
+  accuracy-spec section 7, and in the 2026-08-17 entry. Ruled by Shawn.
+- **Why:** the accuracy page publishes 63.3%, $0.73 and 5,493. The old wording
+  said no truth value is ever published, so the page broke it.
+- **Unchanged:** the import test that keeps truth out of the estimation code, the
+  label rule, the test on what `accuracy.json` may contain, and the 2026-12-01
+  limit: whole-book totals only, never event-level truth.
+- **Also:** `tests/test_locked_figures.py` now runs on every push, in the data
+  contract job, which the deploy waits for.
+- **Scope:** CLAUDE.md, accuracy-spec section 7, the accuracy page.
+- **Do not:** read "row-level" as permission to publish per-event truth.
 
 ---
 

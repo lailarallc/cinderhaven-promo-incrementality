@@ -176,6 +176,9 @@ jobs:
       - name: Run the data contract tests
         run: python -m pytest tests/test_data_contract.py -v
 
+      - name: Check the accuracy page's quoted figures against the pinned package
+        run: python -m pytest tests/test_locked_figures.py -v
+
   # ---------------------------------------------------------------------------
   # Job 3 — deploy the static site to Cloudflare Pages.
   #

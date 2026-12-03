@@ -104,14 +104,14 @@ and the whole of this view's first pass, is observed-only.
 **Every bucket carries ≥5 events.** Smaller buckets are merged or suppressed, so no
 bucket's error can be read back to an individual event.
 
-## 7. The artifact — error metrics only, never truth
+## 7. What is published — summaries, never row-level truth
 
-The accuracy artifact carries **error metrics derived from truth**. It **never**
-carries:
+Summary accuracy figures may be published. Row-level truth is never published.
+(Reworded 2026-12-03; see DECISIONS.) The accuracy artifact itself still **never** carries:
 
-- a truth **value** (a true baseline, lift, dip, transfer, compliance, or unit count),
-- **per-row** truth of any kind,
-- anything from which a truth value is **reconstructable** (e.g. both an estimate and
+- **per-row** truth of any kind (a true baseline, lift, dip, transfer, compliance, or unit
+  count),
+- anything from which row-level truth is **reconstructable** (e.g. both an estimate and
   its exact error at a grain fine enough to invert to the truth).
 
 Only aggregated error statistics, per method, per regime bucket (≥5 events), plus the
