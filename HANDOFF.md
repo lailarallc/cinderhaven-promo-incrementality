@@ -823,3 +823,13 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** Live page shows all three figures. 95 tests passed before a last CSS-only edit; the site was rebuilt after it and CI passed. The 5,493 are 5,216 executed, 154 unplanned and 123 phantom events. The other 126 phantom events have no spend and are not counted. The drift test was not shown to fail on purpose. The main checkout is one commit behind GitHub.
 
 **Next:** (1) Two rules still say no truth value is ever published: CLAUDE.md ("They may never carry truth values") and accuracy-spec section 7. The DECISIONS entry of 2026-12-01 allows whole-book totals on the page, so decide whether to amend the wording of both. (2) The page says "phantom events included"; say "phantom events with trade spend" to be exact. (3) CI does not run `test_locked_figures.py` (only truth gate, import ban and data contract), so the drift guard works only when tests are run by hand; decide whether to add it to CI. (4) Carried: the 2026-09-23 CRITICAL cost/coverage mismatch in `common.assemble`.
+
+## 2026-12-03 16:00
+
+**Started from:** items 1 and 3 of the previous entry's Next list.
+
+**Did:** On Shawn's ruling, CLAUDE.md and accuracy-spec section 7 now say "Summary accuracy figures may be published. Row-level truth is never published." (93112b6; logged in DECISIONS). The import test is unchanged. Made `tests/test_locked_figures.py` fail once on each of its three figures, restored the file, and added the test to the data contract job. Siblings: both places named for the ruling, plus the older DECISIONS sentence, were updated; the README and the page text were not searched for the old wording.
+
+**State:** Live. CI passed on 93112b6, and the new test ran and passed there (1 passed). All 95 tests passed locally before the push. The live accuracy page still shows 63.3%, $0.73 and 5,493, checked by fetch, not in a browser. The main checkout is behind GitHub.
+
+**Next:** (1) The page says "phantom events included"; "phantom events with trade spend" is exact. (2) Carried: the 2026-09-23 CRITICAL cost/coverage mismatch in `common.assemble`. /improve review due 2026-12-22.
