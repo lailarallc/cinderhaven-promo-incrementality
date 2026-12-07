@@ -31,7 +31,7 @@
 	<footer class="lailara-footer">
 		<div class="lailara-footer-inner">
 			<p>
-				Built by <a href="https://lailarallc.com">Lailara LLC</a> — data hygiene and
+				Built by <a href="https://lailarallc.com">Lailara LLC</a>: data hygiene and
 				analytics consulting for specialty food brands scaling into national retail.
 			</p>
 			<p class="lailara-footer-cta">

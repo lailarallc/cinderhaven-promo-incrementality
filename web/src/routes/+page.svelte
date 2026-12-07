@@ -244,10 +244,11 @@
 		</dl>
 
 		<!-- "So what" bridge: why a checkable promo book matters, and the path to
-		     the engagement. Static copy, frozen for audit. -->
+		     the engagement. The first sentence is bound to the selected method's
+		     lost-money count and names that method; the rest is static copy. -->
 		<section class="bridge">
 			<p class="bridge-p ll-measure">On this book, {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}. This page is what a checkable promo book looks like: every event measured honestly, on a realistic $25M brand, with the measurement’s own error published one click away.</p>
-			<p class="bridge-p ll-measure">The engagement version runs this same measurement on your promotion calendar and your POS data — and tells you which of your events would survive it.</p>
+			<p class="bridge-p ll-measure">The engagement version runs this same measurement on your promotion calendar and your POS data, and tells you which of your events would survive it.</p>
 			<div class="bridge-cta">
 				<a class="cta cta-primary" href="https://lailarallc.com/contact">Run this on your book →</a>
 				<a class="cta cta-secondary" href="https://lailarallc.com/work/lift-math">Read the case study →</a>
