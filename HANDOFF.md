@@ -843,3 +843,13 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** No rule or code changed. Two lines still say it the old way: PLAN.md line 386 ("No published artifact contains truth values") and the comment at `web/src/routes/accuracy/+page.svelte` line 8 ("never truth"). The "never truth values" lines in accuracy.py and the tests describe accuracy.json, which is still correct.
 
 **Next:** Reword those two lines if Shawn wants. The earlier Next items still stand.
+
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 1: the bridge paragraph quoted "seven in ten events don't pay back" with no source.
+
+**Did:** PR #2 (`pb/source-rule`). Removed the unsourced 71% benchmark (traced only to a CLAUDE.md note with no URL), the unsourced 15 to 20% trade-spend share and the "reports almost never say so" line. The bridge now states the tool's own count: "On this book, 2,137 of 5,484 promotions lost money under Method 0", bound to the method toggle (owner ruling: keep it changing; comment updated). Long dashes removed from the engagement sentence and the site footer, punctuation only. Listed six paid-engagement sentences, unchanged.
+
+**State:** PR #2 open, not merged; truth gate and data contract pass. README footer keeps its dash (owner: the README standard changes in one fleet sweep later). Owner: the 71% benchmark stays out.
+
+**Next:** Owner merges PR #2. Remove worktree `cinderhaven-promo-incrementality-pb-source` (it holds a node_modules link and copied data files) after merge.
