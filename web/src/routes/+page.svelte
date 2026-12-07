@@ -246,7 +246,7 @@
 		<!-- "So what" bridge: why a checkable promo book matters, and the path to
 		     the engagement. Static copy, frozen for audit. -->
 		<section class="bridge">
-			<p class="bridge-p ll-measure">Specialty food brands commit 15–20% of revenue to trade promotion, and the industry’s own benchmark says roughly seven in ten events don’t pay back. The reports brands receive almost never say so — because nobody can check them. This page is what checkable looks like: a full promo book, measured honestly, on a realistic $25M brand — with the measurement’s own error published one click away.</p>
+			<p class="bridge-p ll-measure">On this book, {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}. This page is what a checkable promo book looks like: every event measured honestly, on a realistic $25M brand, with the measurement’s own error published one click away.</p>
 			<p class="bridge-p ll-measure">The engagement version runs this same measurement on your promotion calendar and your POS data — and tells you which of your events would survive it.</p>
 			<div class="bridge-cta">
 				<a class="cta cta-primary" href="https://lailarallc.com/contact">Run this on your book →</a>
