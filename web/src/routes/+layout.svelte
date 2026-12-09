@@ -31,8 +31,7 @@
 	<footer class="lailara-footer">
 		<div class="lailara-footer-inner">
 			<p>
-				Built by <a href="https://lailarallc.com">Lailara LLC</a>: data hygiene and
-				analytics consulting for specialty food brands scaling into national retail.
+				Built by <a href="https://lailarallc.com">Lailara LLC</a>: data hygiene and process hygiene.
 			</p>
 			<p class="lailara-footer-cta">
 				<a href="https://lailarallc.com/work/lift-math">Read the Lift Math case study →</a>
