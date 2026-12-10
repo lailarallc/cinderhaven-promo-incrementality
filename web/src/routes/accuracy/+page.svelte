@@ -96,15 +96,15 @@
 
 <svelte:head>
 	<link rel="canonical" href="https://liftmath.lailarallc.com/accuracy" />
-	<title>Lift Math — Accuracy</title>
+	<title>Lift Math: Accuracy</title>
 	<meta
 		name="description"
 		content="How wrong the estimators actually are: error by regime against quarantined ground truth the estimation code provably never saw."
 	/>
-	<meta property="og:title" content="Lift Math — Accuracy" />
+	<meta property="og:title" content="Lift Math: Accuracy" />
 	<meta
 		property="og:description"
-		content="How wrong the estimators actually are — error by regime, scored against ground truth the estimation code provably never saw."
+		content="How wrong the estimators actually are: error by regime, scored against ground truth the estimation code provably never saw."
 	/>
 </svelte:head>
 
@@ -117,18 +117,18 @@
 
 		<p class="framing">
 			Every incrementality tool asserts accuracy. This one measures it. The two baselines
-			are scored against <strong>known ground truth</strong> — the error is shown, by
+			are scored against <strong>known ground truth</strong>. The error is shown, by
 			regime, including where it is large. That is the whole claim, and it is a narrow one:
 			<em>this is the error a standard method makes under a realistic, fully-known world.</em>
 			It is not a prediction of the error on your data.
 		</p>
 
 		<p class="framing">
-			The estimators are <strong>provably blind</strong> — enforced in code, not promised.
+			The estimators are <strong>provably blind</strong>, enforced in code, not promised.
 			An AST gate runs over every estimation file on every push; the generator's own
 			coefficients are banned from the estimation path; and the git history shows both
 			methods frozen and tagged <em>before</em> this page's code first read truth. The
-			blindness claim is scoped exactly there — to the code — and nowhere wider.
+			blindness claim is scoped exactly there (to the code) and nowhere wider.
 		</p>
 	</div>
 
@@ -150,16 +150,16 @@
 			</div>
 		</div>
 		<p class="excluded ll-measure">
-			Scored covers the estimable events with a measurable true lift — {count(m0.n_scored)} of
+			Scored covers the estimable events with a measurable true lift: {count(m0.n_scored)} of
 			{count(estimable0)} for Method&nbsp;0, {count(m1.n_scored)} of {count(estimable1)} for Method&nbsp;1. The
-			rest have true incremental below one unit — phantom and negligible-effect promotions,
-			where a percentage of almost nothing is undefined — so they are set aside from the
+			rest have true incremental below one unit (phantom and negligible-effect promotions,
+			where a percentage of almost nothing is undefined), so they are set aside from the
 			median, not hidden. The four seeded stories are included in these figures and also
 			broken out below.
 		</p>
 
 		<p class="read ll-measure">
-			Both methods over-credit promotions — the bias is positive for each. And the more
+			Both methods over-credit promotions: the bias is positive for each. And the more
 			defensible comparable-store method over-credits by more, not less. Two conclusions
 			follow, both honest: the true promo book is worse than either method shows, and a
 			better baseline is not automatically a better-calibrated one. A demonstration
@@ -189,7 +189,7 @@
 		<h2 class="section-title">The four seeded stories, scored separately</h2>
 		<p class="section-sub ll-measure">
 			These four events are planted outliers the tool is supposed to surface. They are
-			reported here, apart from the headline median above — the honest denominator is the
+			reported here, apart from the headline median above. The honest denominator is the
 			full population, not the outliers.
 		</p>
 		<div class="lailara-table-wrap">
@@ -218,7 +218,7 @@
 	<section class="regimes">
 		<h2 class="section-title">Error by regime</h2>
 		<p class="section-sub ll-measure">
-			Median absolute error, cut by observed features only — promotion type, depth,
+			Median absolute error, cut by observed features only: promotion type, depth,
 			season and the like. No cut uses a truth-derived label, and every bucket holds at
 			least five events, so no number reads back to an individual promotion.
 		</p>
@@ -257,11 +257,11 @@
 
 		{#if relaxRegime.length}
 			<div class="regime">
-				<h3>Match relaxation — Method 1 only</h3>
+				<h3>Match relaxation: Method 1 only</h3>
 				<p class="section-sub ll-measure">
 					Method 1 matches comparable stores by region, format class and volume; where the
 						in-format pool is too thin it relaxes to region and volume alone. This cut asks
-						whether the relaxation costs accuracy — and it does, on both axes: median error
+						whether the relaxation costs accuracy. It does, on both axes: median error
 						rises to {pct(relaxFully?.median_abs_pct_error)} for fully-relaxed matches against
 						{pct(relaxMixed?.median_abs_pct_error)} for mixed, and the bias runs
 						{signed(relaxFully?.median_signed_pct_error)} hot against
@@ -295,7 +295,7 @@
 
 	<!-- Assortment epoch: launches and exits, against pre-registered predictions. -->
 	<section class="assortment">
-		<h2 class="section-title">Launches and exits — predicted before the data existed</h2>
+		<h2 class="section-title">Launches and exits, predicted before the data existed</h2>
 		<p class="section-sub ll-measure">
 			The portfolio now launches new items and retires old ones. A launch ramps up from
 			nothing, an exit fades out, and either one shifts what its same-line siblings sell.
@@ -303,7 +303,7 @@
 			should go wrong around these moments. Each prediction is scored here against the
 			frozen estimators: {nHits} of {judged.length} method-by-prediction checks went the
 			predicted way. The misses are shown with the hits. Item life is read from scan
-			presence alone — the first and last week an item sells.
+			presence alone: the first and last week an item sells.
 		</p>
 		<div class="lailara-table-wrap">
 			<table class="acc-table">
@@ -380,7 +380,7 @@
 				launched item's first 13 weeks against continuing items, counting only the events
 				each method could estimate. Under Method 0, {lossRate(econ0[LIFE])?.toFixed(0)}% of estimable launch-window
 				promotions lost money against {lossRate(econ0.continuing)?.toFixed(0)}% of continuing
-				ones —
+				ones:
 				{#if keepsOrdering(econ0)}
 					the same ordering.
 				{:else}
@@ -389,8 +389,8 @@
 				{/if}
 				Under Method 1 the figures are {lossRate(econ1[LIFE])?.toFixed(0)}% and
 				{lossRate(econ1.continuing)?.toFixed(0)}%{keepsOrdering(econ1)
-					? ' — the ordering survives.'
-					: ' — the ordering is lost here too.'}
+					? ': the ordering survives.'
+					: ': the ordering is lost here too.'}
 				These are the methods’ own estimates, with their errors above.
 			</p>
 			<div class="lailara-table-wrap">

@@ -8,14 +8,14 @@
 </script>
 
 <svelte:head>
-	<title>Lift Math — build probe</title>
+	<title>Lift Math: build probe</title>
 	<!-- Internal: the walking-skeleton artifact check, not a public view. -->
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <div class="lailara-container">
 	<section class="skeleton">
-		<p class="eyebrow">Walking skeleton — pipeline proof, not a deliverable</p>
+		<p class="eyebrow">Walking skeleton: pipeline proof, not a deliverable</p>
 
 		<h1>{fmt.format(skeleton.total_observed_units)}</h1>
 		<p class="sub">total observed units across the promo-event scan series</p>
@@ -36,7 +36,7 @@
 		</dl>
 
 		<p class="note ll-measure">
-			Every number here is <strong>observed only</strong> — computed in Python from
+			Every number here is <strong>observed only</strong>, computed in Python from
 			<code>pr.load()</code>, written as JSON, rendered by this static build. No estimator,
 			no baseline, no truth. This page proved the pipe; the ROI Scorecard at
 			<a href="/">/</a> is the deliverable.
