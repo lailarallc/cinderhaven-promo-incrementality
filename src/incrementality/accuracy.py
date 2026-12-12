@@ -45,7 +45,7 @@ LIFE_WINDOW = pd.Timedelta(weeks=13)
 # The pre-registered direction of each §4.9.7 prediction, as the sign of the median
 # signed error (accuracy-spec §11.3, §11.4). +1 = estimate biased high.
 PREDICTIONS = (
-    ("life_stage", "launch (life weeks 1–13)", +1),
+    ("life_stage", "launch (life weeks 1 to 13)", +1),
     ("life_stage", "exit fade (final 13 weeks)", -1),
     ("sibling_assortment", "after same-line launch", -1),
     ("sibling_assortment", "after same-line exit", +1),
@@ -84,9 +84,9 @@ def _depth_band(depth):
     if depth < 0.10:
         return "shallow (<10%)"
     if depth < 0.20:
-        return "moderate (10–20%)"
+        return "moderate (10 to 20%)"
     if depth < 0.30:
-        return "deep (20–30%)"
+        return "deep (20 to 30%)"
     return "very deep (≥30%)"
 
 
@@ -178,7 +178,7 @@ def _assortment_features(events, delta):
     in_launch = ev["is_launch"] & (ev["start_week"] <= last_launch_start)
     ev["life_stage"] = np.select(
         [in_fade, in_launch, ev["is_launch"]],
-        ["exit fade (final 13 weeks)", "launch (life weeks 1–13)", "launch (after week 13)"],
+        ["exit fade (final 13 weeks)", "launch (life weeks 1 to 13)", "launch (after week 13)"],
         default="continuing",
     )
 

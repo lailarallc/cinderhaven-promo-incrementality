@@ -59,7 +59,7 @@
 	// --- Assortment (v0.7.0): launches and exits, scored against the data package's
 	// pre-registered predictions (its SPEC §4.9.7; this repo's accuracy-spec §11).
 	// Every figure and every hit/miss below is read from the artifact.
-	const LIFE = 'launch (life weeks 1–13)';
+	const LIFE = 'launch (life weeks 1 to 13)';
 	const LIFE_ORDER = ['continuing', LIFE, 'launch (after week 13)', 'exit fade (final 13 weeks)'];
 	const SIB_ORDER = ['none', 'after same-line launch', 'after same-line exit', 'after both'];
 	function orderedRegime(feature, order) {
