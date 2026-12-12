@@ -16,9 +16,9 @@
 
 	// toFixed(1) so trailing zeros show — JSON drops 22.0 to 22, and one decimal
 	// everywhere is the rule on a measurement page (copy-audit).
-	const pct = (x) => (x === null || x === undefined ? '—' : `${x.toFixed(1)}%`);
-	const signed = (x) => (x === null || x === undefined ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(1)}%`);
-	const count = (n) => (n === null || n === undefined ? '—' : n.toLocaleString('en-US'));
+	const pct = (x) => (x === null || x === undefined ? 'n/a' : `${x.toFixed(1)}%`);
+	const signed = (x) => (x === null || x === undefined ? 'n/a' : `${x > 0 ? '+' : ''}${x.toFixed(1)}%`);
+	const count = (n) => (n === null || n === undefined ? 'n/a' : n.toLocaleString('en-US'));
 
 	const STORY_LABELS = {
 		pure_subsidy: 'Pure subsidy',
@@ -241,8 +241,8 @@
 							{#each sharedRegime(feature) as row (row.label)}
 								<tr role="row">
 									<td role="cell">{row.label}</td>
-									<td class="col-num" role="cell" data-label="Method 0">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
-									<td class="col-num" role="cell" data-label="Method 1">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="Method 0">{row.m0 ? pct(row.m0.median_abs_pct_error) : 'n/a'}</td>
+									<td class="col-num" role="cell" data-label="Method 1">{row.m1 ? pct(row.m1.median_abs_pct_error) : 'n/a'}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -362,10 +362,10 @@
 							{#each rows as row (row.label)}
 								<tr role="row">
 									<td role="cell">{row.label}</td>
-									<td class="col-num" role="cell" data-label="M0 error">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
-									<td class="col-num" role="cell" data-label="M0 bias">{row.m0 ? signed(row.m0.median_signed_pct_error) : '—'}</td>
-									<td class="col-num" role="cell" data-label="M1 error">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
-									<td class="col-num" role="cell" data-label="M1 bias">{row.m1 ? signed(row.m1.median_signed_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="M0 error">{row.m0 ? pct(row.m0.median_abs_pct_error) : 'n/a'}</td>
+									<td class="col-num" role="cell" data-label="M0 bias">{row.m0 ? signed(row.m0.median_signed_pct_error) : 'n/a'}</td>
+									<td class="col-num" role="cell" data-label="M1 error">{row.m1 ? pct(row.m1.median_abs_pct_error) : 'n/a'}</td>
+									<td class="col-num" role="cell" data-label="M1 bias">{row.m1 ? signed(row.m1.median_signed_pct_error) : 'n/a'}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -415,9 +415,9 @@
 							<tr role="row">
 								<td role="cell">{row.label}</td>
 								<td class="col-num" role="cell" data-label="M0 estimable">{count(row.m0.n_estimable)} of {count(row.m0.n_events)}</td>
-								<td class="col-num" role="cell" data-label="M0 lost money">{lossRate(row.m0)?.toFixed(0) ?? '—'}%</td>
+								<td class="col-num" role="cell" data-label="M0 lost money">{lossRate(row.m0) == null ? 'n/a' : `${lossRate(row.m0).toFixed(0)}%`}</td>
 								<td class="col-num" role="cell" data-label="M1 estimable">{count(row.m1.n_estimable)} of {count(row.m1.n_events)}</td>
-								<td class="col-num" role="cell" data-label="M1 lost money">{lossRate(row.m1)?.toFixed(0) ?? '—'}%</td>
+								<td class="col-num" role="cell" data-label="M1 lost money">{lossRate(row.m1) == null ? 'n/a' : `${lossRate(row.m1).toFixed(0)}%`}</td>
 							</tr>
 						{/each}
 					</tbody>
