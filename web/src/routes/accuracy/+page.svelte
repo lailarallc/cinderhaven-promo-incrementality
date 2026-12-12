@@ -193,20 +193,21 @@
 			full population, not the outliers.
 		</p>
 		<div class="lailara-table-wrap">
-			<table class="acc-table">
-				<thead>
-					<tr>
-						<th scope="col">Story</th>
-						<th class="col-num" scope="col">Method 0 error</th>
-						<th class="col-num" scope="col">Method 1 error</th>
+			<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+			<table class="acc-table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">Story</th>
+						<th class="col-num" scope="col" role="columnheader">Method 0 error</th>
+						<th class="col-num" scope="col" role="columnheader">Method 1 error</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody role="rowgroup">
 					{#each stories as s (s.promo_id)}
-						<tr>
-							<td><span class="badge badge-story">{STORY_LABELS[s.story_tag]}</span> {s.promo_id}</td>
-							<td class="col-num">{signed(s.method0.signed_pct_error)}</td>
-							<td class="col-num">{signed(s.method1.signed_pct_error)}</td>
+						<tr role="row">
+							<td role="cell"><span class="badge badge-story">{STORY_LABELS[s.story_tag]}</span> {s.promo_id}</td>
+							<td class="col-num" role="cell" data-label="Method 0 error">{signed(s.method0.signed_pct_error)}</td>
+							<td class="col-num" role="cell" data-label="Method 1 error">{signed(s.method1.signed_pct_error)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -227,20 +228,21 @@
 			<div class="regime">
 				<h3>{name}</h3>
 				<div class="lailara-table-wrap">
-					<table class="acc-table">
-						<thead>
-							<tr>
-								<th scope="col">{name}</th>
-								<th class="col-num" scope="col">Method 0</th>
-								<th class="col-num" scope="col">Method 1</th>
+					<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+					<table class="acc-table" role="table">
+						<thead role="rowgroup">
+							<tr role="row">
+								<th scope="col" role="columnheader">{name}</th>
+								<th class="col-num" scope="col" role="columnheader">Method 0</th>
+								<th class="col-num" scope="col" role="columnheader">Method 1</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody role="rowgroup">
 							{#each sharedRegime(feature) as row (row.label)}
-								<tr>
-									<td>{row.label}</td>
-									<td class="col-num">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
-									<td class="col-num">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
+								<tr role="row">
+									<td role="cell">{row.label}</td>
+									<td class="col-num" role="cell" data-label="Method 0">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="Method 1">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -268,22 +270,23 @@
 						{signed(relaxMixed?.median_signed_pct_error)}.
 				</p>
 				<div class="lailara-table-wrap">
-					<table class="acc-table">
-						<thead>
-							<tr>
-								<th scope="col">Match stratum</th>
-								<th class="col-num" scope="col">Median error</th>
-								<th class="col-num" scope="col">Bias</th>
-								<th class="col-num" scope="col">Events</th>
+					<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+					<table class="acc-table" role="table">
+						<thead role="rowgroup">
+							<tr role="row">
+								<th scope="col" role="columnheader">Match stratum</th>
+								<th class="col-num" scope="col" role="columnheader">Median error</th>
+								<th class="col-num" scope="col" role="columnheader">Bias</th>
+								<th class="col-num" scope="col" role="columnheader">Events</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody role="rowgroup">
 							{#each relaxRegime as b (b.label)}
-								<tr>
-									<td>{b.label}</td>
-									<td class="col-num">{pct(b.median_abs_pct_error)}</td>
-									<td class="col-num">{signed(b.median_signed_pct_error)}</td>
-									<td class="col-num">{count(b.n_events)}</td>
+								<tr role="row">
+									<td role="cell">{b.label}</td>
+									<td class="col-num" role="cell" data-label="Median error">{pct(b.median_abs_pct_error)}</td>
+									<td class="col-num" role="cell" data-label="Bias">{signed(b.median_signed_pct_error)}</td>
+									<td class="col-num" role="cell" data-label="Events">{count(b.n_events)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -306,22 +309,23 @@
 			presence alone — the first and last week an item sells.
 		</p>
 		<div class="lailara-table-wrap">
-			<table class="acc-table">
-				<thead>
-					<tr>
-						<th scope="col">Promotions</th>
-						<th scope="col">Predicted bias</th>
-						<th class="col-num" scope="col">Method 0</th>
-						<th class="col-num" scope="col">Method 1</th>
+			<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+			<table class="acc-table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">Promotions</th>
+						<th scope="col" role="columnheader">Predicted bias</th>
+						<th class="col-num" scope="col" role="columnheader">Method 0</th>
+						<th class="col-num" scope="col" role="columnheader">Method 1</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody role="rowgroup">
 					{#each predictions as p (p.label)}
-						<tr>
-							<td>{p.label}</td>
-							<td>{p.predicted_bias === 'high' ? 'over-credits' : 'under-credits'}</td>
+						<tr role="row">
+							<td role="cell">{p.label}</td>
+							<td role="cell" data-label="Predicted bias">{p.predicted_bias === 'high' ? 'over-credits' : 'under-credits'}</td>
 							{#each [p.method0, p.method1] as b, i (i)}
-								<td class="col-num">
+								<td class="col-num" role="cell" data-label={i === 0 ? 'Method 0' : 'Method 1'}>
 									{#if b.outcome === 'suppressed'}
 										{OUTCOME.suppressed}
 									{:else}
@@ -343,24 +347,25 @@
 			<div class="regime">
 				<h3>{name}</h3>
 				<div class="lailara-table-wrap">
-					<table class="acc-table">
-						<thead>
-							<tr>
-								<th scope="col">Group</th>
-								<th class="col-num" scope="col">M0 error</th>
-								<th class="col-num" scope="col">M0 bias</th>
-								<th class="col-num" scope="col">M1 error</th>
-								<th class="col-num" scope="col">M1 bias</th>
+					<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+					<table class="acc-table" role="table">
+						<thead role="rowgroup">
+							<tr role="row">
+								<th scope="col" role="columnheader">Group</th>
+								<th class="col-num" scope="col" role="columnheader">M0 error</th>
+								<th class="col-num" scope="col" role="columnheader">M0 bias</th>
+								<th class="col-num" scope="col" role="columnheader">M1 error</th>
+								<th class="col-num" scope="col" role="columnheader">M1 bias</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody role="rowgroup">
 							{#each rows as row (row.label)}
-								<tr>
-									<td>{row.label}</td>
-									<td class="col-num">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
-									<td class="col-num">{row.m0 ? signed(row.m0.median_signed_pct_error) : '—'}</td>
-									<td class="col-num">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
-									<td class="col-num">{row.m1 ? signed(row.m1.median_signed_pct_error) : '—'}</td>
+								<tr role="row">
+									<td role="cell">{row.label}</td>
+									<td class="col-num" role="cell" data-label="M0 error">{row.m0 ? pct(row.m0.median_abs_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="M0 bias">{row.m0 ? signed(row.m0.median_signed_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="M1 error">{row.m1 ? pct(row.m1.median_abs_pct_error) : '—'}</td>
+									<td class="col-num" role="cell" data-label="M1 bias">{row.m1 ? signed(row.m1.median_signed_pct_error) : '—'}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -394,24 +399,25 @@
 				These are the methods’ own estimates, with their errors above.
 			</p>
 			<div class="lailara-table-wrap">
-				<table class="acc-table">
-					<thead>
-						<tr>
-							<th scope="col">Life stage</th>
-							<th class="col-num" scope="col">M0 estimable</th>
-							<th class="col-num" scope="col">M0 lost money</th>
-							<th class="col-num" scope="col">M1 estimable</th>
-							<th class="col-num" scope="col">M1 lost money</th>
+				<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+				<table class="acc-table" role="table">
+					<thead role="rowgroup">
+						<tr role="row">
+							<th scope="col" role="columnheader">Life stage</th>
+							<th class="col-num" scope="col" role="columnheader">M0 estimable</th>
+							<th class="col-num" scope="col" role="columnheader">M0 lost money</th>
+							<th class="col-num" scope="col" role="columnheader">M1 estimable</th>
+							<th class="col-num" scope="col" role="columnheader">M1 lost money</th>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody role="rowgroup">
 						{#each econRows as row (row.label)}
-							<tr>
-								<td>{row.label}</td>
-								<td class="col-num">{count(row.m0.n_estimable)} of {count(row.m0.n_events)}</td>
-								<td class="col-num">{lossRate(row.m0)?.toFixed(0) ?? '—'}%</td>
-								<td class="col-num">{count(row.m1.n_estimable)} of {count(row.m1.n_events)}</td>
-								<td class="col-num">{lossRate(row.m1)?.toFixed(0) ?? '—'}%</td>
+							<tr role="row">
+								<td role="cell">{row.label}</td>
+								<td class="col-num" role="cell" data-label="M0 estimable">{count(row.m0.n_estimable)} of {count(row.m0.n_events)}</td>
+								<td class="col-num" role="cell" data-label="M0 lost money">{lossRate(row.m0)?.toFixed(0) ?? '—'}%</td>
+								<td class="col-num" role="cell" data-label="M1 estimable">{count(row.m1.n_estimable)} of {count(row.m1.n_events)}</td>
+								<td class="col-num" role="cell" data-label="M1 lost money">{lossRate(row.m1)?.toFixed(0) ?? '—'}%</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -616,6 +622,58 @@
 	@media (max-width: 640px) {
 		.cards {
 			grid-template-columns: 1fr;
+		}
+		/* Every data table stacks each row as a block of labeled lines on phones:
+		   nothing scrolls sideways, in a box or otherwise (owner rule, 2026-12-09). */
+		.lailara-table-wrap {
+			overflow-x: visible;
+		}
+		.acc-table,
+		.acc-table tbody,
+		.acc-table tr,
+		.acc-table td {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+		}
+		.acc-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		.acc-table tr {
+			padding: 8px 0;
+			border-bottom: 1px solid var(--ll-london-90);
+		}
+		.acc-table tbody td {
+			border: none;
+			padding: 4px 12px;
+		}
+		.acc-table td[data-label] {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 12px;
+			text-align: right;
+			overflow-wrap: anywhere;
+		}
+		.acc-table td[data-label]::before {
+			content: attr(data-label);
+			flex: 0 0 auto;
+			/* Keeps a value made of several pieces together on the right. */
+			margin-right: auto;
+			font-family: var(--ll-sans);
+			font-size: 13px;
+			text-align: left;
+			font-weight: 600;
+			color: var(--ll-london-35);
+		}
+		/* A blank cell would leave a bare label with nothing beside it. */
+		.acc-table td[data-label]:empty {
+			display: none;
 		}
 	}
 </style>
