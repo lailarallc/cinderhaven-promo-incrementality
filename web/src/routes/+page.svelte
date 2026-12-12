@@ -120,14 +120,14 @@
 
 	const ledeText = $derived(
 		selected === 'method0'
-			? 'Method 0 is the most forgiving measure available — each promotion judged against the eight weeks before it. Even so, ' +
+			? 'Method 0 is the most forgiving measure available: each promotion judged against the eight weeks before it. Even so, ' +
 					count(active.n_lost_money) +
 					' of ' +
 					count(active.n_estimable) +
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar, and the return is uneven — the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.'
-			: 'Method 1 judges each promotion against comparable stores that didn’t run it — the stricter, concurrent test Method 0 is blind to. It clears ' +
+					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.'
+			: 'Method 1 judges each promotion against comparable stores that didn’t run it: the stricter, concurrent test Method 0 is blind to. It clears ' +
 					roiText(active.portfolio_roi) +
 					' on the dollar. Toggle to Method 0 to see how much the naive pre-period read flatters the same promotions.'
 	);
@@ -135,8 +135,8 @@
 	// Chart tiers: counts precomputed in the artifact (Option B); labels + colors here.
 	const TIER_META = [
 		{ label: 'Lost money', color: 'var(--ll-tokyo-40)' },
-		{ label: 'Returned 1–2×', color: 'var(--ll-hk-70)' },
-		{ label: 'Returned 2–4×', color: 'var(--ll-hk-55)' },
+		{ label: 'Returned 1-2×', color: 'var(--ll-hk-70)' },
+		{ label: 'Returned 2-4×', color: 'var(--ll-hk-55)' },
 		{ label: 'Returned 4×+', color: 'var(--ll-hk-20)' }
 	];
 	const tiers = $derived(summary.tiers[selected].map((n, i) => ({ ...TIER_META[i], n })));
@@ -182,17 +182,17 @@
 
 <svelte:head>
 	<link rel="canonical" href="https://liftmath.lailarallc.com/" />
-	<title>Lift Math — ROI Scorecard</title>
-	<meta property="og:title" content="Lift Math — ROI Scorecard" />
+	<title>Lift Math: ROI Scorecard</title>
+	<meta property="og:title" content="Lift Math: ROI Scorecard" />
 	<!-- The figure here is read from the artifact, not written down. A hardcoded
 	     count is exactly what went stale in this page's own lede. -->
 	<meta
 		property="og:description"
-		content="Trade-promotion incrementality, scored against known truth. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]} — and the estimator's own error is on the page."
+		content="Trade-promotion incrementality, scored against known truth. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}, and the estimator's own error is on the page."
 	/>
 	<meta
 		name="description"
-		content="Portfolio trade spend, net incremental margin, and how many promotions did not pay back — under two baseline methods, both scored against known truth."
+		content="Portfolio trade spend, net incremental margin, and how many promotions did not pay back, under two baseline methods, both scored against known truth."
 	/>
 </svelte:head>
 
@@ -254,11 +254,11 @@
 		</section>
 
 		<p class="scope-note ll-measure">
-			Trade spend here is the scan-promoted event slice of the trade book — accrued cost on promo
+			Trade spend here is the scan-promoted event slice of the trade book: accrued cost on promo
 			events only. It excludes slotting, off-invoice allowances and deductions.
 			Promotions carry {spendCtx.promoted_volume_pct.toFixed(1)}% of volume, so the portfolio
 			totals hold up: trade spend is {spendCtx.spend_pct_of_total_revenue.toFixed(1)}% of total
-			revenue and {spendCtx.spend_pct_of_promoted_revenue.toFixed(1)}% of promoted revenue — the
+			revenue and {spendCtx.spend_pct_of_promoted_revenue.toFixed(1)}% of promoted revenue, the
 			event-level promotion allowance, not the all-in trade figure that folds in slotting and
 			deductions this dataset does not carry.
 		</p>
@@ -286,7 +286,7 @@
 				{count(active.n_events - active.n_estimable)} of {count(active.n_events)} events not estimable by
 				{METHOD_SHORT[selected]}, shown unranked below and excluded from these totals. Method 0
 				(naive pre-period) and Method 1 (comparable-store) are the two baselines on this site.
-				Neither is the verdict — toggle to compare.
+				Neither is the verdict. Toggle to compare.
 			</p>
 		</figure>
 
@@ -294,7 +294,7 @@
 		<a class="accuracy-link" href="/accuracy">
 			<span class="accuracy-link-lead">How wrong are these numbers?</span>
 			<span class="accuracy-link-sub"
-				>See both methods scored against known truth — the error, by regime, including where
+				>See both methods scored against known truth: the error, by regime, including where
 				it is large. →</span
 			>
 		</a>
@@ -305,7 +305,7 @@
 			<h2 class="ranked-title">Every promotion, ranked by net margin</h2>
 			<p class="ranked-sub">
 				{count(active.n_estimable)} estimable events under {METHOD_SHORT[selected]}. Rows below
-				break-even — margin under spend — are marked in the ROI column.
+				break-even (margin under spend) are marked in the ROI column.
 			</p>
 						<p class="page-note">
 				{#if loserMode}
@@ -404,12 +404,12 @@
 					{#if hasNetDip}
 						<li>
 							<span class="mark">†</span> Giveaway over 100%: sales during the promotion fell below
-							the baseline — a dip — so the baseline volume outweighs what actually sold.
+							the baseline (a dip), so the baseline volume outweighs what actually sold.
 						</li>
 					{/if}
 					{#if hasZeroPhantom}
 						<li>
-							<span class="mark">‡</span> Scan-funded phantom — the promotion never ran, so nothing
+							<span class="mark">‡</span> Scan-funded phantom: the promotion never ran, so nothing
 							accrued; the margin shown is estimation noise around zero.
 						</li>
 					{/if}
@@ -425,12 +425,12 @@
 						{selected === 'method0'
 							? 'with too little pre-period history for a naive baseline'
 							: 'with too few comparable control stores for a trustworthy median'}. Excluded from
-						the totals above and shown here — the denominator is never hidden.
+						the totals above and shown here: the denominator is never hidden.
 						{#if crossEstimable === 1}One of these is estimable under {METHOD_SHORT[otherKey]};
 							toggle to see.{:else if crossEstimable}{crossEstimable} of these are estimable under
 							{METHOD_SHORT[otherKey]}; toggle to see.{:else}None of these is estimable under
 							{METHOD_SHORT[otherKey]} either.{/if}
-						{METHOD_SHORT[otherKey]} excludes a different set, not a subset — the two methods
+						{METHOD_SHORT[otherKey]} excludes a different set, not a subset. The two methods
 						fail on different events.
 					</p>
 					<ul>

@@ -92,43 +92,43 @@
 	// on screen above are what the selected method estimates.
 	const STORY = $derived({
 		clean_winner: {
-			title: 'Clean winner — design intent',
-			body: 'A promotion built to genuinely work: modest lift, trivial spend, strong return. The paradox by design — a majority of the discounted volume would have sold anyway, yet the return is high because the trade cost was tiny. A high giveaway share is not automatically a bad buy; what matters is what the spend bought relative to what it cost. The giveaway figure above is what the selected method estimates.'
+			title: 'Clean winner: design intent',
+			body: 'A promotion built to genuinely work: modest lift, trivial spend, strong return. The paradox by design: a majority of the discounted volume would have sold anyway, yet the return is high because the trade cost was tiny. A high giveaway share is not automatically a bad buy; what matters is what the spend bought relative to what it cost. The giveaway figure above is what the selected method estimates.'
 		},
 		pure_subsidy: {
-			title: 'Pure subsidy — design intent',
-			body: 'A promotion built so that a large share of the discounted volume needed no discount by design — trade dollars spent to move volume that was already moving. Its point is the gap between return on trade spend and incrementality: an event like this can clear its cost while much of the spend bought nothing incremental, and giveaway share is what exposes the gap that return alone hides. Whether it clears here is what the figures above show for the selected method.'
+			title: 'Pure subsidy: design intent',
+			body: 'A promotion built so that a large share of the discounted volume needed no discount by design: trade dollars spent to move volume that was already moving. Its point is the gap between return on trade spend and incrementality: an event like this can clear its cost while much of the spend bought nothing incremental, and giveaway share is what exposes the gap that return alone hides. Whether it clears here is what the figures above show for the selected method.'
 		},
 		pantry_trap: {
-			title: 'Pantry trap — design intent',
-			body: 'A promotion built to borrow from the future: shoppers pantry-load during the deal, then buy less after. That post-promo dip is not netted out of the bars above — these methods score only the promo weeks. The dip arrives as its own estimated bar in a later release; for now, the accuracy view shows how far the estimate lands from truth.'
+			title: 'Pantry trap: design intent',
+			body: 'A promotion built to borrow from the future: shoppers pantry-load during the deal, then buy less after. That post-promo dip is not netted out of the bars above. These methods score only the promo weeks. The dip arrives as its own estimated bar in a later release; for now, the accuracy view shows how far the estimate lands from truth.'
 		},
 		hero_cannibal: {
-			title: 'Hero cannibal — design intent',
-			body: "A promotion built so the hero SKU's lift partly transfers from its own shelf-mates — cannibalization, not net new volume. The bars above do not separate transfer from true lift. That split arrives as its own estimated bar in a later release; the accuracy view scores the gap today."
+			title: 'Hero cannibal: design intent',
+			body: "A promotion built so the hero SKU's lift partly transfers from its own shelf-mates: cannibalization, not net new volume. The bars above do not separate transfer from true lift. That split arrives as its own estimated bar in a later release; the accuracy view scores the gap today."
 		}
 	}[e.story_tag]);
 
 	const PHANTOM = $derived(
 		e.plan_status === 'phantom'
-			? `Planned and funded, ran nowhere — a phantom. There was no real promotion, so the small incremental above is estimation noise around zero, not lift.${e.method0.accrued_cost_cents === 0 ? ' Scan-funded, so nothing accrued: cost is $0 by construction.' : ''}`
+			? `Planned and funded, ran nowhere: a phantom. There was no real promotion, so the small incremental above is estimation noise around zero, not lift.${e.method0.accrued_cost_cents === 0 ? ' Scan-funded, so nothing accrued: cost is $0 by construction.' : ''}`
 			: e.plan_status === 'unplanned'
-				? 'Ran without a plan — unplanned trade activity, scored like any other event.'
+				? 'Ran without a plan: unplanned trade activity, scored like any other event.'
 				: null
 	);
 </script>
 
 <svelte:head>
 	<link rel="canonical" href="https://liftmath.lailarallc.com/event/{e.promo_id}" />
-	<title>Lift Math — {e.promo_id}</title>
+	<title>Lift Math: {e.promo_id}</title>
 	<meta
 		name="description"
-		content="Event anatomy for {e.promo_id}: gross promoted volume, subsidized baseline, and net incremental — under both baseline methods."
+		content="Event anatomy for {e.promo_id}: gross promoted volume, subsidized baseline, and net incremental, under both baseline methods."
 	/>
-	<meta property="og:title" content="Lift Math — {e.promo_id}" />
+	<meta property="og:title" content="Lift Math: {e.promo_id}" />
 	<meta
 		property="og:description"
-		content="Event anatomy for {e.promo_id} — gross promoted volume, subsidized baseline, and net incremental, under both baseline methods."
+		content="Event anatomy for {e.promo_id}: gross promoted volume, subsidized baseline, and net incremental, under both baseline methods."
 	/>
 </svelte:head>
 
@@ -178,7 +178,7 @@
 
 			<p class="footnote">
 				Gross promoted volume minus the subsidized baseline the estimator would have expected leaves
-				net incremental lift. Dip (pantry-load) and transfer (cannibalization) are not shown — these
+				net incremental lift. Dip (pantry-load) and transfer (cannibalization) are not shown. These
 				methods don't yet estimate them; both are estimable from observed data and arrive as their own
 				bars in a later release.
 			</p>
@@ -205,17 +205,17 @@
 		</dl>
 		<p class="give-note">
 			Giveaway share is measured over complying stores only, while the bars show all promoted
-			volume — so dividing the two bars above will not reproduce it exactly.
+			volume, so dividing the two bars above will not reproduce it exactly.
 		</p>
 		{#if m.baseline_exceeds_promoted}
 			<p class="dip-note">
-				† Giveaway over 100%: sales during the promo fell below the baseline — a dip the naive baseline
+				† Giveaway over 100%: sales during the promo fell below the baseline, a dip the naive baseline
 				sits above. Method 0 reads a dip and a weak promotion the same way.
 			</p>
 		{/if}
 	{:else}
 		<p class="not-estimable">
-			Not estimable by {method === 'method0' ? 'Method 0' : 'Method 1'} —
+			Not estimable by {method === 'method0' ? 'Method 0' : 'Method 1'}:
 			{m.exclusion_reason === 'insufficient_pre_period'
 				? 'too little pre-period history for a naive baseline (a series-start event).'
 				: 'too few comparable control stores to match against.'}
@@ -233,14 +233,14 @@
 	{/if}
 	{#if PHANTOM}
 		<aside class="annotation">
-			<h3>{e.plan_status === 'phantom' ? 'Phantom' : 'Unplanned'} — design intent</h3>
+			<h3>{e.plan_status === 'phantom' ? 'Phantom' : 'Unplanned'}: design intent</h3>
 			<p>{PHANTOM}</p>
 		</aside>
 	{/if}
 
 	<a class="accuracy-link" href="/accuracy">
 		<span class="accuracy-link-lead">How wrong is this estimate?</span>
-		<span class="accuracy-link-sub">The error against known truth lives in the accuracy view — never on this page. →</span>
+		<span class="accuracy-link-sub">The error against known truth lives in the accuracy view, never on this page. →</span>
 	</a>
 </div>
 
