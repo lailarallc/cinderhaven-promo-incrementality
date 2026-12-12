@@ -135,8 +135,8 @@
 	// Chart tiers: counts precomputed in the artifact (Option B); labels + colors here.
 	const TIER_META = [
 		{ label: 'Lost money', color: 'var(--ll-tokyo-40)' },
-		{ label: 'Returned 1-2×', color: 'var(--ll-hk-70)' },
-		{ label: 'Returned 2-4×', color: 'var(--ll-hk-55)' },
+		{ label: 'Returned 1 to 2×', color: 'var(--ll-hk-70)' },
+		{ label: 'Returned 2 to 4×', color: 'var(--ll-hk-55)' },
 		{ label: 'Returned 4×+', color: 'var(--ll-hk-20)' }
 	];
 	const tiers = $derived(summary.tiers[selected].map((n, i) => ({ ...TIER_META[i], n })));

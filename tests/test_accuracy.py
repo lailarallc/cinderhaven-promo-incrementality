@@ -198,7 +198,7 @@ def test_life_stage_economics_counts_are_consistent(payload):
         buckets = payload["methods"][method]["life_stage_economics"]
         assert {b["label"] for b in buckets} <= {
             "continuing",
-            "launch (life weeks 1–13)",
+            "launch (life weeks 1 to 13)",
             "launch (after week 13)",
             "exit fade (final 13 weeks)",
         }

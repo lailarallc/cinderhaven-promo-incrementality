@@ -30,7 +30,7 @@
 	const m = $derived(e[method]);
 
 	const fmtUnits = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-	const units = (x) => (x === null || x === undefined ? '—' : fmtUnits.format(x));
+	const units = (x) => (x === null || x === undefined ? 'n/a' : fmtUnits.format(x));
 	// Depths are two-decimal values with float noise (10.979999999999999).
 	const fmtDepth = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 
