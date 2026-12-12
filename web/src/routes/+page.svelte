@@ -352,23 +352,24 @@
 			{/if}
 
 			<div class="lailara-table-wrap">
-				<table class="event-table">
-					<thead>
-						<tr>
-							<th class="col-rank" scope="col">#</th>
-							<th class="col-promo" scope="col">Promotion</th>
-							<th class="col-num" scope="col">Net margin</th>
-							<th class="col-num" scope="col">Trade spend</th>
-							<th class="col-num" scope="col">ROI</th>
-							<th class="col-num" scope="col">{METHOD_SHORT[otherKey]} ROI</th>
-							<th class="col-num" scope="col">Giveaway</th>
+				<!-- svelte-ignore a11y_no_redundant_roles (display:block on phones strips implicit table roles) -->
+				<table class="event-table" role="table">
+					<thead role="rowgroup">
+						<tr role="row">
+							<th class="col-rank" scope="col" role="columnheader">#</th>
+							<th class="col-promo" scope="col" role="columnheader">Promotion</th>
+							<th class="col-num" scope="col" role="columnheader">Net margin</th>
+							<th class="col-num" scope="col" role="columnheader">Trade spend</th>
+							<th class="col-num" scope="col" role="columnheader">ROI</th>
+							<th class="col-num" scope="col" role="columnheader">{METHOD_SHORT[otherKey]} ROI</th>
+							<th class="col-num" scope="col" role="columnheader">Giveaway</th>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody role="rowgroup">
 						{#each ranked as e, i (e.promo_id)}
-							<tr class:lost={e[selected].lost_money}>
-								<td class="col-rank">{i + 1}</td>
-								<td class="col-promo">
+							<tr role="row" class:lost={e[selected].lost_money}>
+								<td class="col-rank" role="cell" data-label="Rank">{i + 1}</td>
+								<td class="col-promo" role="cell">
 									<span class="promo-head">
 										<a class="promo-id" href="/event/{e.promo_id}{stateQuery}">{e.promo_id}</a>
 										{#if STORY_LABELS[e.story_tag]}
@@ -383,15 +384,15 @@
 										>{retailerLabel(e.retailer_id)} · {e.sku} · {e.promo_type}</span
 									>
 								</td>
-								<td class="col-num">{dollars(e[selected].net_margin_cents)}</td>
-								<td class="col-num">{dollars(e.accrued_cost_cents)}</td>
-								<td class="col-num roi" class:neg={e[selected].lost_money}
+								<td class="col-num" role="cell" data-label="Net margin">{dollars(e[selected].net_margin_cents)}</td>
+								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e.accrued_cost_cents)}</td>
+								<td class="col-num roi" role="cell" data-label="ROI" class:neg={e[selected].lost_money}
 									>{roiText(e[selected].roi)}{#if e[selected].baseline_exceeds_promoted}<sup class="mark"
 											>†</sup
 										>{/if}</td
 								>
-								<td class="col-num other-roi">{roiText(e[otherKey].roi)}</td>
-								<td class="col-num">{pct(e[selected].subsidized_cost_share)}</td>
+								<td class="col-num other-roi" role="cell" data-label="{METHOD_SHORT[otherKey]} ROI">{roiText(e[otherKey].roi)}</td>
+								<td class="col-num" role="cell" data-label="Giveaway">{pct(e[selected].subsidized_cost_share)}</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -933,6 +934,70 @@
 		}
 		.toggle-btn {
 			flex: 1;
+		}
+		/* Every data table stacks each row as a block of labeled lines on phones:
+		   nothing scrolls sideways, in a box or otherwise (owner rule, 2026-12-09). */
+		.lailara-table-wrap {
+			overflow-x: visible;
+		}
+		.event-table,
+		.event-table tbody,
+		.event-table td {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+		}
+		.event-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		/* A column flex row so the promotion, which names the row, leads the block. */
+		.event-table tbody tr {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+			box-sizing: border-box;
+			padding: 8px 0;
+			border-bottom: 1px solid var(--ll-london-90);
+			border-left: 3px solid transparent;
+		}
+		.event-table tbody tr.lost {
+			border-left-color: var(--ll-tokyo-40);
+		}
+		.event-table tbody td,
+		.event-table tbody td:first-child {
+			border: none;
+			padding: 4px 12px;
+		}
+		.event-table td.col-promo {
+			order: -1;
+		}
+		.event-table td[data-label] {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 12px;
+			text-align: right;
+			overflow-wrap: anywhere;
+		}
+		.event-table td[data-label]::before {
+			content: attr(data-label);
+			flex: 0 0 auto;
+			/* Keeps a value made of several pieces together on the right. */
+			margin-right: auto;
+			font-family: var(--ll-sans);
+			font-size: 13px;
+			text-align: left;
+			font-weight: 600;
+			color: var(--ll-london-35);
+		}
+		/* A blank cell would leave a bare label with nothing beside it. */
+		.event-table td[data-label]:empty {
+			display: none;
 		}
 	}
 	.page-note {
