@@ -446,7 +446,7 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--ll-red-42);
+		color: var(--ll-hk-25);
 		margin: 0 0 var(--ll-space-sm);
 	}
 	.back {
