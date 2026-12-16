@@ -72,7 +72,7 @@ def _row_estimates(events, delta, economics):
 
 
 def estimate():
-    """Run Method 0 over all 131 events. Returns an :class:`EstimatorResult`.
+    """Run Method 0 over every event. Returns an :class:`EstimatorResult`.
 
     Blind by construction: only ``pr.load()`` and ``pr.economics()`` are read.
     """

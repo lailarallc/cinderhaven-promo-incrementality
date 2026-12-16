@@ -105,8 +105,9 @@ jobs:
   # every run: pr.load() raised FileNotFoundError on the first call because the
   # consumer serve path read FIGURES.md, a source file absent from the wheel,
   # and CI is a cold cache every run. The upstream packaging fix removed it. The
-  # job asserts the contract — 131 events, 1,340,462 rows, eight observed
-  # columns — and that the install resolves to the pinned SHA.
+  # job asserts the contract — the event and row counts pinned in
+  # tests/test_data_contract.py, eight observed columns — and that the install
+  # resolves to the pinned SHA.
   #
   # No continue-on-error, and it should stay that way: if this goes red again it
   # means the upstream data or its packaging changed under the pin, which is
