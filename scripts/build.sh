@@ -18,10 +18,10 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$here"
 
-echo "[1/4] pipeline: walking-skeleton artifact (Python)"
+echo "[1/5] pipeline: walking-skeleton artifact (Python)"
 python -m incrementality.build_skeleton
 
-echo "[2/4] pipeline: ROI Scorecard artifact (Python, Method 0 + Method 1)"
+echo "[2/5] pipeline: ROI Scorecard artifact (Python, Method 0 + Method 1)"
 python -m incrementality.build_scorecard
 
 echo "[3/5] pipeline: Accuracy artifact (Python, scores both methods vs truth)"
