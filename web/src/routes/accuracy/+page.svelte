@@ -5,7 +5,7 @@
 	// the pre-registered claim language verbatim (docs/accuracy-spec.md §8).
 	//
 	// Imported at build time; written by src/incrementality/accuracy.py, which is the
-	// one module that reads truth and publishes error metrics only — never truth.
+	// one module that reads truth; accuracy.json carries error metrics only, never truth values.
 	// The whole-book truth figures lower down are summary figures quoted from the data
 	// package via lockedFigures.js, not computed here (DECISIONS 2026-12-01, 2026-12-03:
 	// summary figures may be published; row-level truth never is).
