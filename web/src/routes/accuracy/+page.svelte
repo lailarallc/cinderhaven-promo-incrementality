@@ -175,7 +175,7 @@
 			promotions lost money, and the median promotion returned
 			${lockedTruth.median_roi.toFixed(2)} of net incremental margin per dollar of trade
 			spend. Scope: all {count(lockedTruth.n_events)} events with accrued trade spend
-			above zero, phantom events included; ROI is true net incremental margin (lift, less
+			above zero, including the phantom events that carry trade spend; ROI is true net incremental margin (lift, less
 			the post-promotion dip, plus transfer between sibling products) divided by
 			<code>accrued_cost</code>.
 		</p>
