@@ -101,7 +101,7 @@ jobs:
   # ---------------------------------------------------------------------------
   # Job 2 — the data contract. Installs the pinned package and calls pr.load().
   #
-  # Green since the pin moved to v0.1.1 (7cfe95c). Under v0.1.0 this was red on
+  # Went green when the pin moved to v0.1.1 (7cfe95c). Under v0.1.0 this was red on
   # every run: pr.load() raised FileNotFoundError on the first call because the
   # consumer serve path read FIGURES.md, a source file absent from the wheel,
   # and CI is a cold cache every run. The upstream packaging fix removed it. The
