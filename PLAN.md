@@ -383,7 +383,8 @@ actually honored. Full reasoning in DECISIONS.md, external-validity entry.
       after a review caught all three failure modes in one pass.)
 - [ ] Nothing outside the accuracy module imports it — asserted by a test,
       not by convention
-- [ ] No published artifact contains truth values, and every regime label in
+- [ ] No published artifact contains row-level truth (summary accuracy figures
+      may be published, DECISIONS 2026-12-03), and every regime label in
       the accuracy artifact is built from observed features only
 - [ ] Money is integer cents end to end; the reconciliation asserts equality
       with no float tolerance

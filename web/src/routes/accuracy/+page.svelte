@@ -6,6 +6,9 @@
 	//
 	// Imported at build time; written by src/incrementality/accuracy.py, which is the
 	// one module that reads truth and publishes error metrics only — never truth.
+	// The whole-book truth figures lower down are summary figures quoted from the data
+	// package via lockedFigures.js, not computed here (DECISIONS 2026-12-01, 2026-12-03:
+	// summary figures may be published; row-level truth never is).
 	import accuracy from '$lib/data/accuracy.json';
 	import { retailerLabel } from '$lib/displayLabels.js';
 	import { lockedTruth } from '$lib/lockedFigures.js';
