@@ -853,3 +853,18 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** PR #2 open, not merged; truth gate and data contract pass. README footer keeps its dash (owner: the README standard changes in one fleet sweep later). Owner: the 71% benchmark stays out.
 
 **Next:** Owner merges PR #2. Remove worktree `cinderhaven-promo-incrementality-pb-source` (it holds a node_modules link and copied data files) after merge.
+
+## 2026-12-16 — /improve pass (batch run, no questions)
+
+**Started from:** origin/main e997f44. Review due 2026-12-22; run in the 2026-12-16 batch.
+
+**Did:** Seven local commits on branch `claude/improve-2026-12-16`, worktree `C:\Users\mssha\projects\active\cinderhaven-promo-incrementality-improve-2026-12-16`: CI missing-token errors name the org-level secret (7f28fe9); build.sh labels (28b07b9); stale "131 events" counts out of comments and test names (6269240); PLAN DoD and accuracy page comment match the 2026-12-03 truth ruling (a569d08, 2f628b9); accuracy page scope line "including the phantom events that carry trade spend" (3b49443); CI pin-history comment (01255c2). Code review: 5 reviewers, 2 findings fixed, rest deferred or below the confidence gate. gitleaks: 0 findings in 120 commits and the tree.
+
+**State:** Not pushed, not merged, nothing deployed. CI-filter tests 21 passed before and after; full suite 95 passed at baseline (22 min). Merge to main deploys the live site.
+
+**Needs you:**
+1. CRITICAL, open since 2026-09-23: `common.assemble` charges an event's FULL accrued cost against margin from only its estimable store-weeks. M1 covers about 74% of promoted units, so ROI and "lost money" are biased against the event, M1 most. The fix moves the live headline (2,137 of 5,484 lost money under M0). Recommend: pro-rate cost by covered units, land it as a logged re-run with a test, Max audits before merge.
+2. Copy: Max checks the reworded accuracy scope line (3b49443) before this branch merges. Reviewers called it correct but a little redundant.
+3. Merge `claude/improve-2026-12-16` (merging deploys liftmath.lailarallc.com).
+
+**Next:** the three items above. Then Option B (dip + transfer estimators).
