@@ -194,6 +194,12 @@
 				<dt>Accrued trade cost</dt>
 				<dd>{dollars(m.accrued_cost_cents)}</dd>
 			</div>
+			{#if m.covered_unit_share < 1}
+				<div>
+					<dt>Cost of scored volume</dt>
+					<dd>{dollars(m.covered_cost_cents)}</dd>
+				</div>
+			{/if}
 			<div>
 				<dt>Return on spend</dt>
 				<dd class:neg={m.lost_money}>{roiText(m.roi)}</dd>
@@ -203,6 +209,12 @@
 				<dd>{pct(m.subsidized_cost_share)}{#if m.baseline_exceeds_promoted}<sup class="mark">†</sup>{/if}</dd>
 			</div>
 		</dl>
+		{#if m.covered_unit_share < 1}
+			<p class="give-note">
+				This method could score {pct(m.covered_unit_share)} of the promoted units, so the margin is
+				compared with the same share of the cost.
+			</p>
+		{/if}
 		<p class="give-note">
 			Giveaway share is measured over complying stores only, while the bars show all promoted
 			volume, so dividing the two bars above will not reproduce it exactly.

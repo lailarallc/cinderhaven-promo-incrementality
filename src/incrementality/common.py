@@ -117,12 +117,23 @@ def attach_margin_cents(rows, events, economics):
     return rows
 
 
-def assemble(events, rows, method_label, exclusion_reason):
+def event_promoted_units(delta):
+    """promo_id -> observed units over ALL of the event's promoted rows.
+
+    The denominator of the covered share (spec §2.6 amendment, 2026-12-18): every
+    promoted store-week the event ran over, whether or not a method could score it.
+    """
+    return delta[delta["promo_id"].notna()].groupby("promo_id")["observed_units"].sum()
+
+
+def assemble(events, rows, promoted_units, method_label, exclusion_reason):
     """Roll estimable rows up to the event grain and the portfolio header.
 
     ``rows`` are the estimable promoted rows for one method, each carrying
     ``incremental_margin_cents`` (the atomic integer), ``baseline_units``,
-    ``observed_units`` and ``complied``. ``exclusion_reason`` is stamped on events
+    ``observed_units`` and ``complied``. ``promoted_units`` is
+    :func:`event_promoted_units`, the full promoted volume each event's accrued cost
+    paid for. ``exclusion_reason`` is stamped on events
     this method could not estimate (distinct per method — spec §3.5).
     """
     rows = rows.copy()
@@ -139,6 +150,7 @@ def assemble(events, rows, method_label, exclusion_reason):
             net_margin_cents=("incremental_margin_cents", "sum"),
             subsidized_baseline_units=("baseline_units_complied", "sum"),
             promoted_volume_units=("observed_units_complied", "sum"),
+            covered_units=("observed_units", "sum"),
             n_stores_estimable=("store_id", "nunique"),
         )
         .reset_index()
@@ -159,10 +171,23 @@ def assemble(events, rows, method_label, exclusion_reason):
 
     out["accrued_cost_cents"] = round_half_even_cents(events["accrued_cost"].to_numpy())
 
-    # ROI is a ratio of integer cents, undefined when accrued cost is zero (division
+    # Net margin sums only the store-weeks this method could score, so it is held
+    # against the same share of the cost, not all of it (spec §2.6 amendment,
+    # 2026-12-18). Share = covered units / all promoted units. An event that sold no
+    # units at all has no share to take, so it keeps its full cost. Rounded once, here
+    # at the event grain; the portfolio sums these integers.
+    all_units = out["promo_id"].map(promoted_units).astype("float64")
+    share = (out.pop("covered_units") / all_units.where(all_units > 0)).fillna(1.0)
+    out["covered_unit_share"] = share.where(out["estimable"])
+    covered_cost = pd.Series(
+        np.rint(out["accrued_cost_cents"] * share), index=out.index
+    ).astype("Int64")
+    out["covered_cost_cents"] = covered_cost.where(out["estimable"])
+
+    # ROI is a ratio of integer cents, undefined when covered cost is zero (division
     # by zero has no honest numeric answer, so null — not a sentinel). lost_money
     # uses net < cost and stays defined there (spec §2.6).
-    cost = out["accrued_cost_cents"]
+    cost = covered_cost
     net = out["net_margin_cents"]
     has_cost = out["estimable"] & (cost != 0)
     out["roi"] = np.where(has_cost, net.astype("float64") / cost.astype("float64"), np.nan)
@@ -180,7 +205,7 @@ def assemble(events, rows, method_label, exclusion_reason):
         np.where(has_volume, out["subsidized_cost_share"] > 1.0, None), dtype="boolean"
     )
 
-    # Lost money: net incremental margin below accrued cost. Defined for every
+    # Lost money: net incremental margin below covered cost. Defined for every
     # estimable event including zero-cost ones; null for non-estimable events.
     out["lost_money"] = pd.array(np.where(out["estimable"], net < cost, None), dtype="boolean")
 
@@ -196,6 +221,7 @@ def _portfolio(events_out, method_label):
     """
     estimable = events_out[events_out["estimable"]]
     total_accrued_spend_cents = int(estimable["accrued_cost_cents"].sum())
+    covered_spend_cents = int(estimable["covered_cost_cents"].sum())
     net_incremental_margin_cents = int(estimable["net_margin_cents"].sum())
     return {
         "method_label": method_label,
@@ -204,11 +230,13 @@ def _portfolio(events_out, method_label):
         # every estimable event has a defined lost_money (no NA in this subset).
         "n_lost_money": int(estimable["lost_money"].sum()),
         "total_accrued_spend_cents": total_accrued_spend_cents,
+        # The part of that spend on volume this method scored: the ROI denominator.
+        "covered_spend_cents": covered_spend_cents,
         "net_incremental_margin_cents": net_incremental_margin_cents,
-        # Denominator is the sum of estimable accrued costs (positive), so defined.
+        # Denominator is the sum of estimable covered costs (positive), so defined.
         "portfolio_roi": (
-            net_incremental_margin_cents / total_accrued_spend_cents
-            if total_accrued_spend_cents
+            net_incremental_margin_cents / covered_spend_cents
+            if covered_spend_cents
             else None
         ),
     }

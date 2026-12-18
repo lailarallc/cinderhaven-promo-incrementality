@@ -225,9 +225,9 @@
 		<dl class="stats">
 			<div class="stat">
 				<dt>Trade spend</dt>
-				<dd>{dollars(active.total_accrued_spend_cents)}</dd>
-				<p class="stat-note">what these promotions actually cost, across the {count(active.n_estimable)} estimable events</p>
-				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.total_accrued_spend_cents)}</p>
+				<dd>{dollars(active.covered_spend_cents)}</dd>
+				<p class="stat-note">the cost of the volume this method could score, across the {count(active.n_estimable)} estimable events, out of {dollars(active.total_accrued_spend_cents)} accrued</p>
+				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.covered_spend_cents)}</p>
 			</div>
 			<div class="stat">
 				<dt>Net incremental margin</dt>
@@ -385,7 +385,7 @@
 									>
 								</td>
 								<td class="col-num" role="cell" data-label="Net margin">{dollars(e[selected].net_margin_cents)}</td>
-								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e.accrued_cost_cents)}</td>
+								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e[selected].covered_cost_cents)}</td>
 								<td class="col-num roi" role="cell" data-label="ROI" class:neg={e[selected].lost_money}
 									>{roiText(e[selected].roi)}{#if e[selected].baseline_exceeds_promoted}<sup class="mark"
 											>†</sup

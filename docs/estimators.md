@@ -219,6 +219,25 @@ is still defined (`net < 0` at zero cost), so those events are still classified.
 The **portfolio** denominator is the *sum* of estimable accrued costs, which is
 positive, so `portfolio_ROI` is always defined.
 
+> **Amended 2026-12-18 (after first scoring; logged re-run, DECISIONS.md).** The
+> formulas above compare a margin summed over the *scored* store-weeks with the
+> event's *whole* accrued cost. Where a method scores only part of an event, the two
+> sides cover different volume and the event looks worse than it was. Cost is now
+> taken over the same volume. This applies to both methods.
+>
+>     covered_unit_share(E) = sum observed_units over E's scored promoted rows
+>                           / sum observed_units over all of E's promoted rows
+>     covered_cost_cents(E) = round_half_even( event_accrued_cost_cents(E) * covered_unit_share(E) )
+>     event_ROI(E)          = event_net_margin_cents(E) / covered_cost_cents(E)
+>     event_lost_money(E)   = event_net_margin_cents(E) < covered_cost_cents(E)
+>     covered_spend_cents   = sum_E covered_cost_cents(E)
+>     portfolio_ROI         = net_incremental_margin_cents / covered_spend_cents
+>
+> `accrued_cost` is still published, unscaled. An event that sold no units keeps its
+> full cost. Baselines, units and net margin do not change, so neither does any error
+> figure in the Accuracy view. The rule assumes scored and unscored units cost the same
+> per unit; that is an assumption, not a finding.
+
 ### 2.7 Reconciliation (exact, no tolerance)
 
 The row-level `incremental_margin_cents` is the shared atomic integer, so:

@@ -1341,6 +1341,20 @@ project-specific choices on top of it.]
 
 ---
 
+### 2026-12-18 - Logged re-run: cost is charged only for the volume a method scored (NOT MERGED, awaiting Max's audit)
+
+- **Decision:** In `common.assemble`, each event's accrued cost is pro-rated by covered units (observed units on scored promoted rows / observed units on all its promoted rows) before ROI and `lost_money`. Both methods, same rule. `accrued_cost_cents` stays published unscaled; new fields are `covered_cost_cents`, `covered_unit_share` and the portfolio's `covered_spend_cents`. Spec: dated amendment in `docs/estimators.md` 2.6. Owner approved the re-run on a branch 2026-12-18; merge and deploy wait for the audit.
+- **Why:** Margin summed the scored store-weeks while cost was the whole event's, so partly scored events were overcharged (open since the 2026-09-23 audit).
+- **Before -> after (data v0.7.0, same events):** Method 0 lost money 2,137 -> 1,966 of 5,484, ROI 1.44 -> 1.49, spend compared $2,981,268 -> $2,893,575. Method 1 lost money 2,333 -> 1,386 of 4,818, ROI 1.19 -> 1.63, spend compared $2,680,543 -> $1,950,902. Net margin unchanged ($4,300,601 / $3,189,052).
+- **Accuracy error, before -> after:** identical (33.8% / 41.2% median absolute). Only the loss counts by life stage move.
+- **Evidence:** events scored in full do not move (Method 0 36.0% lost, Method 1 27.2%). Partly scored events move to the same range (Method 0 55.1% -> 35.1%, Method 1 57.0% -> 29.4%). No event flips from made to lost.
+- **Sensitivity, disclosed not tuned:** by complied units, Method 0 1,961 and Method 1 1,372 lost; by store-weeks, 1,967 and 1,531. The unit rule was named by the owner before these were run. It assumes scored and unscored units cost the same per unit.
+- **Further from truth, reported as it is:** 63.3% of events truly lost money. Method 0 now reads 35.8% (was 39.0%), Method 1 28.8% (was 48.4%). The old rule looked closer only because the overcharge partly hid both methods' over-crediting.
+- **Blocks the merge:** page copy that the new figures contradict. Method 1 now shows fewer losses and a higher ROI than Method 0, so "the most forgiving measure available", "the stricter, concurrent test" and "how much the naive pre-period read flatters" on the Scorecard are no longer supported. Copy left as is for Max. The case study (lailara-website `src/app/work/lift-math/page.tsx`) also quotes 2,137 of 5,484, 1.19x and 2,333, and says Method 1 makes the picture darker; it must change in step with the deploy.
+- **Do not:** change the pro-rating rule to move these figures toward truth; that is tuning after scoring.
+
+---
+
 ## Output Formats
 
 [Decisions about deliverable formats, structure, organization]
