@@ -144,8 +144,10 @@
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
 					' on the dollar. ' +
-					// Held by tests/test_cost_coverage.py: if this stops being true, that fails.
-					'It finds fewer losses than Method 0 because it sets expected sales too low: it takes the middle comparable store, which sells less than the average one, so promotions get credit for sales that would have happened anyway.' +
+					// tests/test_cost_coverage.py holds the fewer losses and the lower baseline; the
+					// middle-store cause is measured in DECISIONS 2026-12-18. Not run in CI.
+					// Re-check both on any re-score.
+					'It finds fewer losses than Method 0 mainly because it sets expected sales even lower: it takes the middle comparable store, which usually sells less than the average one, so promotions get credit for sales that would have happened anyway.' +
 					truthText
 	);
 
@@ -193,6 +195,12 @@
 	// percentage. Scan-funded phantoms accrue nothing, so their $0 spend and noisy
 	// negative margin need a word (shared across methods).
 	const isZeroPhantom = (e) => e.plan_status === 'phantom' && e.accrued_cost_cents === 0;
+	// Low coverage: the totals hold without these events, but one event's ROI resting on
+	// under half its units is rough. Disclosed, never filtered out (DECISIONS 2026-12-18).
+	const isLowCoverage = (m) => m.estimable && m.roi !== null && m.covered_unit_share < 0.5;
+	const hasLowCoverage = $derived(
+		ranked.some((e) => isLowCoverage(e[selected]) || isLowCoverage(e[otherKey]))
+	);
 	const hasNetDip = $derived(ranked.some((e) => e[selected].baseline_exceeds_promoted));
 	const hasZeroPhantom = $derived(ranked.some(isZeroPhantom));
 </script>
@@ -271,10 +279,11 @@
 		</section>
 
 		<p class="scope-note ll-measure">
-			Trade spend here is the scan-promoted event slice of the trade book: accrued cost on promo
-			events only. It excludes slotting, off-invoice allowances and deductions.
+			Trade spend here covers promotion events only. The figure above is the part of their
+			accrued cost that matches the volume this method could score. It excludes slotting and
+			deductions.
 			Promotions carry {spendCtx.promoted_volume_pct.toFixed(1)}% of volume, so the portfolio
-			totals hold up: trade spend is {spendCtx.spend_pct_of_total_revenue.toFixed(1)}% of total
+			totals hold up: the full accrued cost is {spendCtx.spend_pct_of_total_revenue.toFixed(1)}% of total
 			revenue and {spendCtx.spend_pct_of_promoted_revenue.toFixed(1)}% of promoted revenue, the
 			event-level promotion allowance, not the all-in trade figure that folds in slotting and
 			deductions this dataset does not carry.
@@ -406,9 +415,9 @@
 								<td class="col-num roi" role="cell" data-label="ROI" class:neg={e[selected].lost_money}
 									>{roiText(e[selected].roi)}{#if e[selected].baseline_exceeds_promoted}<sup class="mark"
 											>†</sup
-										>{/if}</td
+										>{/if}{#if isLowCoverage(e[selected])}<sup class="mark">§</sup>{/if}</td
 								>
-								<td class="col-num other-roi" role="cell" data-label="{METHOD_SHORT[otherKey]} ROI">{roiText(e[otherKey].roi)}</td>
+								<td class="col-num other-roi" role="cell" data-label="{METHOD_SHORT[otherKey]} ROI">{roiText(e[otherKey].roi)}{#if isLowCoverage(e[otherKey])}<sup class="mark">§</sup>{/if}</td>
 								<td class="col-num" role="cell" data-label="Giveaway">{pct(e[selected].subsidized_cost_share)}</td>
 							</tr>
 						{/each}
@@ -416,7 +425,7 @@
 				</table>
 			</div>
 
-			{#if hasNetDip || hasZeroPhantom}
+			{#if hasNetDip || hasZeroPhantom || hasLowCoverage}
 				<ul class="table-notes ll-measure">
 					{#if hasNetDip}
 						<li>
@@ -428,6 +437,12 @@
 						<li>
 							<span class="mark">‡</span> Scan-funded phantom: the promotion never ran, so nothing
 							accrued; the margin shown is estimation noise around zero.
+						</li>
+					{/if}
+					{#if hasLowCoverage}
+						<li>
+							<span class="mark">§</span> The method in that column scored under half of this
+							promotion’s units. Treat its ROI as rough.
 						</li>
 					{/if}
 				</ul>

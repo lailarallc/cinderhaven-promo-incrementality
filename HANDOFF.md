@@ -940,3 +940,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Wait for the owner's yes. Merge this first, then lailara-website PR #64.
 
 ---
+
+## 2026-12-18 16:10
+
+**What changed:** Draft PR #12 has the four review fixes to the copy, and a note where a method scored under half of a promotion
+
+**Why:** An independent review found the wording overstated the cause, the spend note was out of date, and the event page described its bars wrongly. Owner approved all of it 2026-12-18.
+
+**State:** NOT merged, NOT deployed. Page text and markers only, no figure changed. Site builds; checked at 1440 and 375 px. Python suite not rerun: no Python file changed since 103 of 103 passed.
+
+**Next:** Owner's yes. Then merge this first, confirm it live, then lailara-website PR #64.
+
+---

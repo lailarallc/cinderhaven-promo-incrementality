@@ -211,13 +211,16 @@
 		</dl>
 		{#if m.covered_unit_share < 1}
 			<p class="give-note">
-				This method could score {pct(m.covered_unit_share)} of the promoted units, so the margin is
-				compared with the same share of the cost.
+				This method could score {(100 * m.covered_unit_share).toFixed(1)}% of the promoted units, so
+				the margin is compared with the same share of the cost.
+				{#if m.covered_unit_share < 0.5}
+					That is under half of this promotion’s units. Treat its return as rough.
+				{/if}
 			</p>
 		{/if}
 		<p class="give-note">
-			Giveaway share is measured over complying stores only, while the bars show all promoted
-			volume, so dividing the two bars above will not reproduce it exactly.
+			Giveaway share is measured over complying stores only, while the bars show all the
+			promoted volume this method could score, so dividing the two bars above will not reproduce it exactly.
 		</p>
 		{#if m.baseline_exceeds_promoted}
 			<p class="dip-note">
