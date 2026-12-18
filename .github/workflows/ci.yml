@@ -265,7 +265,7 @@ jobs:
   deploy:
     name: Deploy
     needs: [build]
-    uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@v1
+    uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@3efbd38f22f2b9f9c805786a644b8711502c8779 # reusable-workflows main 2026-12-16 (PR 4)
     with:
       project_name: cinderhaven-promo-incrementality
       artifact_name: site
