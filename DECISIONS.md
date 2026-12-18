@@ -1361,3 +1361,9 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+### 2026-12-18 — Re-pin to v0.7.1 (f18cd42). Not truth-moving, so no re-score.
+- **Decision (owner):** pin `cinderhaven-promo-response` v0.7.1 instead of v0.7.0 (ff596fe).
+- **Why:** v0.7.1 carries the stricter truth gate and a wording fix to its criterion 12. Its three data artifacts are byte-identical to v0.7.0.
+- **Checked:** the whole pipeline run on both pins gives the same `skeleton`, `scorecard`, `accuracy` and `anatomy-manifest` values. Only `package_version` differs.
+- **Scope:** `pyproject.toml`, `lockedFigures.js`, the contract test, README. Entries that describe the v0.7.0 re-run keep that version: it is when the scoring happened.
