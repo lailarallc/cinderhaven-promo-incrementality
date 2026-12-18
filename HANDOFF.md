@@ -880,3 +880,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage. Pro-rate it as a logged re-run with a test; Max audits before it goes live.
 
 ---
+
+## 2026-12-18 13:30
+
+**What changed:** The data package is pinned at v0.7.1 (`f18cd42`), up from v0.7.0.
+
+**Why:** The stricter truth gate was finished upstream but never released. Owner ruling, 2026-12-18.
+
+**State:** Every figure is identical on both pins; only the version stamp changes. Merge redeploys liftmath.lailarallc.com.
+
+**Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage (see the 12:20 entry).
+
+---

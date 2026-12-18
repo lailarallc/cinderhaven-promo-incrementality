@@ -19,7 +19,7 @@ Measured error describes this estimator under a realistic, fully-known
 world. It is not a prediction of error on any other dataset.
 
 **Status:** launched. Three views built, audited and deployed; upstream data
-package pinned at v0.7.0. The repository keeps its original name,
+package pinned at v0.7.1. The repository keeps its original name,
 `cinderhaven-promo-incrementality`; **Lift Math** is the tool's public name.
 
 Roadmap: upstream v0.7.0, the assortment epoch — nine item launches and eight
@@ -36,7 +36,7 @@ Built on the Cinderhaven synthetic dataset — a ~$25M specialty food brand,
 adds nine package-only launch SKUs (59 in the scan). Data is synthetic;
 methodology and deliverables are real.
 
-The promo signal comes from `cinderhaven-promo-response` v0.7.0, an additive,
+The promo signal comes from `cinderhaven-promo-response` v0.7.1, an additive,
 seed-locked overlay: a curated promo-event calendar, a promo-responsive scan
 series, and a quarantined ground-truth table. It never alters canonical.
 
@@ -60,7 +60,7 @@ the tool displays is hand-entered.
   `cinderhaven_promo_response.testing.assert_no_truth_access` parses source
   with `ast` and can only audit `.py` files, so estimation code in another
   language would make the blindness claim unenforceable.
-- **`cinderhaven-promo-response` v0.7.0** (`ff596fe4`), pinned by commit SHA, consumed
+- **`cinderhaven-promo-response` v0.7.1** (`f18cd42f`), pinned by commit SHA, consumed
   through its public API only.
 - **SvelteKit + D3**, static via `adapter-static`, on **Cloudflare Pages**.
 
