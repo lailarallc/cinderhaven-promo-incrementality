@@ -187,7 +187,7 @@
 		<!-- Margin and accrued cost alongside. -->
 		<dl class="stats">
 			<div>
-				<dt>Net incremental margin</dt>
+				<dt>Incremental margin, before trade spend</dt>
 				<dd>{dollars(m.net_margin_cents)}</dd>
 			</div>
 			<div>

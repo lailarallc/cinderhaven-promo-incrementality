@@ -124,7 +124,9 @@
 	const truthText =
 		' Both methods over-credit promotions, and neither counts the dip that follows or the sales taken from sibling items. In this simulated data the real answer is known: ' +
 		(100 * lockedTruth.share_lost_money).toFixed(1) +
-		'% of promotions lost money.';
+		'% of ' +
+		count(lockedTruth.n_events) +
+		' promotions lost money.';
 
 	const ledeText = $derived(
 		selected === 'method0'
@@ -134,7 +136,7 @@
 					count(active.n_estimable) +
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.' + truthText
+					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the incremental margin, before trade spend.' + truthText
 			: 'Method 1 judges each promotion against comparable stores that didn’t run it, in the same weeks. By that measure, ' +
 					count(active.n_lost_money) +
 					' of ' +
@@ -207,7 +209,7 @@
 	/>
 	<meta
 		name="description"
-		content="Portfolio trade spend, net incremental margin, and how many promotions did not pay back, under two baseline methods, both scored against known truth."
+		content="Portfolio trade spend, incremental margin before trade spend, and how many promotions did not pay back, under two baseline methods, both scored against known truth."
 	/>
 </svelte:head>
 
@@ -245,7 +247,7 @@
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.covered_spend_cents)}</p>
 			</div>
 			<div class="stat">
-				<dt>Net incremental margin</dt>
+				<dt>Incremental margin, before trade spend</dt>
 				<dd>{dollars(active.net_incremental_margin_cents)}</dd>
 				<p class="stat-note">manufacturer margin on incremental units</p>
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.net_incremental_margin_cents)}</p>
@@ -317,7 +319,7 @@
 		<!-- Ranked event list for the active method, with the other method's ROI per
 		     row so the method delta is visible event by event. -->
 		<section class="ranked">
-			<h2 class="ranked-title">Every promotion, ranked by net margin</h2>
+			<h2 class="ranked-title">Every promotion, ranked by incremental margin, before trade spend</h2>
 			<p class="ranked-sub">
 				{count(active.n_estimable)} estimable events under {METHOD_SHORT[selected]}. Rows below
 				break-even (margin under spend) are marked in the ROI column.
@@ -329,7 +331,7 @@
 						{loadingFull ? 'Loading…' : `Show all ${count(active.n_estimable)} estimable events`}
 					</button>
 				{:else if !fullLoaded}
-					Showing the top {ranked.length} by net margin.
+					Showing the top {ranked.length} by incremental margin, before trade spend.
 					<button class="show-all" onclick={showAll} disabled={loadingFull}>
 						{loadingFull ? 'Loading…' : `Show all ${count(active.n_estimable)} estimable events`}
 					</button>
@@ -373,7 +375,7 @@
 						<tr role="row">
 							<th class="col-rank" scope="col" role="columnheader">#</th>
 							<th class="col-promo" scope="col" role="columnheader">Promotion</th>
-							<th class="col-num" scope="col" role="columnheader">Net margin</th>
+							<th class="col-num" scope="col" role="columnheader">Incremental margin, before trade spend</th>
 							<th class="col-num" scope="col" role="columnheader">Trade spend</th>
 							<th class="col-num" scope="col" role="columnheader">ROI</th>
 							<th class="col-num" scope="col" role="columnheader">{METHOD_SHORT[otherKey]} ROI</th>
@@ -399,7 +401,7 @@
 										>{retailerLabel(e.retailer_id)} · {e.sku} · {e.promo_type}</span
 									>
 								</td>
-								<td class="col-num" role="cell" data-label="Net margin">{dollars(e[selected].net_margin_cents)}</td>
+								<td class="col-num" role="cell" data-label="Incremental margin, before trade spend">{dollars(e[selected].net_margin_cents)}</td>
 								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e[selected].covered_cost_cents)}</td>
 								<td class="col-num roi" role="cell" data-label="ROI" class:neg={e[selected].lost_money}
 									>{roiText(e[selected].roi)}{#if e[selected].baseline_exceeds_promoted}<sup class="mark"

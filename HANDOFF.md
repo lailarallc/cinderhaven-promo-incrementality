@@ -928,3 +928,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Max audits PR #12 and lailara-website PR #64 together, then the owner says yes or no.
 
 ---
+
+## 2026-12-18 15:31
+
+**What changed:** "Net margin" now reads "incremental margin, before trade spend" on the Scorecard and event pages, and the Scorecard says "63.3% of 5,493 promotions"
+
+**Why:** Audit ruling 2026-12-18: "net margin" reads as after trade cost, and the three percentages cover different sets of promotions. No data key or figure changed.
+
+**State:** Draft PR #12, NOT merged, NOT deployed. Full Python suite on the merged branch with data package v0.7.1: 103 of 103 passed. The regenerated scorecard is identical to the last one: 1,966 of 5,484 at 1.49, 1,386 of 4,818 at 1.63. Checked at 1440 and 375 px; below about 890 px the ranked table scrolls sideways in its own box.
+
+**Next:** Wait for the owner's yes. Merge this first, then lailara-website PR #64.
+
+---
