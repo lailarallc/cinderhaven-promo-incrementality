@@ -213,11 +213,11 @@
 	     count is exactly what went stale in this page's own lede. -->
 	<meta
 		property="og:description"
-		content="Trade-promotion incrementality, scored against known truth. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}, and the estimator's own error is on the page."
+		content="Trade-promotion incrementality, scored against the real answer in this simulated data. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}, and the estimator's own error is on the page."
 	/>
 	<meta
 		name="description"
-		content="Portfolio trade spend, incremental margin before trade spend, and how many promotions did not pay back, under two baseline methods, both scored against known truth."
+		content="Portfolio trade spend, incremental margin before trade spend, and how many promotions did not pay back, under two baseline methods, both scored against the real answer in this simulated data."
 	/>
 </svelte:head>
 
@@ -320,7 +320,7 @@
 		<a class="accuracy-link" href="/accuracy">
 			<span class="accuracy-link-lead">How wrong are these numbers?</span>
 			<span class="accuracy-link-sub"
-				>See both methods scored against known truth: the error, by regime, including where
+				>See both methods scored against the real answer in this simulated data: the error, by regime, including where
 				it is large. →</span
 			>
 		</a>

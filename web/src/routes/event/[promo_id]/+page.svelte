@@ -255,7 +255,7 @@
 
 	<a class="accuracy-link" href="/accuracy">
 		<span class="accuracy-link-lead">How wrong is this estimate?</span>
-		<span class="accuracy-link-sub">The error against known truth lives in the accuracy view, never on this page. →</span>
+		<span class="accuracy-link-sub">The error against the real answer in this simulated data lives in the accuracy view, never on this page. →</span>
 	</a>
 </div>
 
