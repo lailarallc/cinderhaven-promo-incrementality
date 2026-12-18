@@ -45,15 +45,15 @@ jobs:
         # `https://x-access-token:@github.com/` and a git error that reads
         # "Invalid username or token" — which looks like a bad PAT rather than
         # a missing one. Cost: one wasted debugging cycle. This fails early and
-        # says which repo the secret belongs on. The value is never echoed.
+        # says where the secret lives (the lailarallc org). The value is never echoed.
         env:
           TOKEN: ${{ secrets.PROMO_RESPONSE_READ }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::error::PROMO_RESPONSE_READ is not set on this repository."
-            echo "::error::It must exist in the Actions secrets of the repo that RUNS this workflow"
-            echo "::error::(cinderhaven-promo-incrementality), not the repo it reads"
-            echo "::error::(cinderhaven-promo-response). A secret on the upstream repo is not visible here."
+            echo "::error::PROMO_RESPONSE_READ is not visible to this repository."
+            echo "::error::It is an org-level secret on lailarallc, granted to all repositories."
+            echo "::error::If it resolves empty, this repo is probably not in the lailarallc org;"
+            echo "::error::transfer it in. Do not create a repo-level copy of the secret."
             exit 1
           fi
           echo "token present"
@@ -101,12 +101,13 @@ jobs:
   # ---------------------------------------------------------------------------
   # Job 2 — the data contract. Installs the pinned package and calls pr.load().
   #
-  # Green since the pin moved to v0.1.1 (7cfe95c). Under v0.1.0 this was red on
+  # Went green when the pin moved to v0.1.1 (7cfe95c). Under v0.1.0 this was red on
   # every run: pr.load() raised FileNotFoundError on the first call because the
   # consumer serve path read FIGURES.md, a source file absent from the wheel,
   # and CI is a cold cache every run. The upstream packaging fix removed it. The
-  # job asserts the contract — 131 events, 1,340,462 rows, eight observed
-  # columns — and that the install resolves to the pinned SHA.
+  # job asserts the contract — the event and row counts pinned in
+  # tests/test_data_contract.py, eight observed columns — and that the install
+  # resolves to the pinned SHA.
   #
   # No continue-on-error, and it should stay that way: if this goes red again it
   # means the upstream data or its packaging changed under the pin, which is
@@ -128,15 +129,15 @@ jobs:
         # `https://x-access-token:@github.com/` and a git error that reads
         # "Invalid username or token" — which looks like a bad PAT rather than
         # a missing one. Cost: one wasted debugging cycle. This fails early and
-        # says which repo the secret belongs on. The value is never echoed.
+        # says where the secret lives (the lailarallc org). The value is never echoed.
         env:
           TOKEN: ${{ secrets.PROMO_RESPONSE_READ }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::error::PROMO_RESPONSE_READ is not set on this repository."
-            echo "::error::It must exist in the Actions secrets of the repo that RUNS this workflow"
-            echo "::error::(cinderhaven-promo-incrementality), not the repo it reads"
-            echo "::error::(cinderhaven-promo-response). A secret on the upstream repo is not visible here."
+            echo "::error::PROMO_RESPONSE_READ is not visible to this repository."
+            echo "::error::It is an org-level secret on lailarallc, granted to all repositories."
+            echo "::error::If it resolves empty, this repo is probably not in the lailarallc org;"
+            echo "::error::transfer it in. Do not create a repo-level copy of the secret."
             exit 1
           fi
           echo "token present"
@@ -222,7 +223,7 @@ jobs:
           TOKEN: ${{ secrets.PROMO_RESPONSE_READ }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::error::PROMO_RESPONSE_READ is not set on this repository."
+            echo "::error::PROMO_RESPONSE_READ is not visible to this repository (org-level secret on lailarallc)."
             exit 1
           fi
           echo "token present"

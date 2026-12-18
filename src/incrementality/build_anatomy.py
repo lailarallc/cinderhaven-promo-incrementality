@@ -1,7 +1,7 @@
 """Pipeline step: write the Event Anatomy artifact — the per-event decomposition.
 
 Anatomy explains the estimate; the accuracy view judges it. So this artifact is
-**observed and estimated only — never truth.** For each of the 131 events, under
+**observed and estimated only — never truth.** For every event, under
 each method, it carries the volume waterfall the anatomy page draws:
 
     gross promoted volume  →  subsidized baseline (would have sold anyway)  →  net incremental lift

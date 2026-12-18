@@ -103,7 +103,7 @@ python -m venv .venv
 ```
 
 The upstream data package is a private repo pinned by commit SHA, so the
-install needs read access to it. In CI that is the `PROMO_RESPONSE_READ`
+install needs read access to it. In CI that is the org-level `PROMO_RESPONSE_READ`
 secret; locally, whatever credentials git already has.
 
 **Front end** (Node 20+; the build imports an artifact the engine writes):

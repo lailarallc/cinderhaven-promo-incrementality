@@ -31,7 +31,7 @@ MIN_PRE_PERIOD_WEEKS = 4
 class EstimatorResult:
     """A baseline method's output, at three grains.
 
-    - ``events``: one row per promo_id (all 131), with the per-event decomposition.
+    - ``events``: one row per promo_id (every event), with the per-event decomposition.
       Non-estimable events are present with null estimates, ``estimable=False`` and
       an ``exclusion_reason`` — the denominator is never silently shrunk.
     - ``portfolio``: the CFO header, summed over estimable events only.
@@ -144,7 +144,7 @@ def assemble(events, rows, method_label, exclusion_reason):
         .reset_index()
     )
 
-    # Start from all 131 events so non-estimable ones are present, not dropped.
+    # Start from every event so non-estimable ones are present, not dropped.
     out = events[["promo_id", "sku", "retailer_id", "promo_type", "plan_status", "story_tag"]].copy()
     out = out.merge(per_event, on="promo_id", how="left")
 

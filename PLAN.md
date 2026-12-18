@@ -383,7 +383,8 @@ actually honored. Full reasoning in DECISIONS.md, external-validity entry.
       after a review caught all three failure modes in one pass.)
 - [ ] Nothing outside the accuracy module imports it — asserted by a test,
       not by convention
-- [ ] No published artifact contains truth values, and every regime label in
+- [ ] No published artifact contains row-level truth (summary accuracy figures
+      may be published, DECISIONS 2026-12-03), and every regime label in
       the accuracy artifact is built from observed features only
 - [ ] Money is integer cents end to end; the reconciliation asserts equality
       with no float tolerance
@@ -526,6 +527,24 @@ Scorecard scope ratios and the new Accuracy section artifact-fed.
 - [ ] **Max's audit** of branch `rerun/v0.7.0` (PR) — deploy is NOT done until it passes
 - [ ] Merge to main (deploys) after the audit
 
+### Improvement arc — 2026-12-16 /improve pass (branch `claude/improve-2026-12-16`)
+
+**Goal:** Improvement pass: clear the text-level items open since the 2026-09-23 audit and the 2026-12-03 HANDOFF, and put the CRITICAL cost/coverage mismatch in front of the owner.
+
+**Why this arc, why now:** Scheduled /improve batch 2026-12-16 (review was due 2026-12-22). Owner concerns, read from HANDOFF and the last audit: the cost/coverage mismatch (carried since 2026-09-23), the "phantom events included" wording, two lines with the old truth rule, the repo-secret wording in CI, stale "131 events" counts.
+
+**Tasks:**
+- [x] CI missing-token errors point at the org-level secret (7f28fe9)
+- [x] build.sh step labels [1/5]..[5/5] (28b07b9)
+- [x] Stale "131 events" counts out of code comments, CI comment and two test names (6269240)
+- [x] PLAN DoD line and accuracy page comment match the 2026-12-03 truth ruling (a569d08, 2f628b9)
+- [x] Accuracy page scope line names the phantom events that carry spend (3b49443); needs Max's copy check before merge
+- [x] CI pin-history comment reads as history (01255c2)
+
+**Out of scope:** CRITICAL cost/coverage mismatch in `common.assemble` (owner ruling: moves the headline; see Needs you in HANDOFF). Stale counts in `docs/estimators.md` (pre-registered spec), CLAUDE.md and the older requirements text (DECISIONS 2026-12-16). Two pre-existing ruff findings under ruff 0.17.7 (SIM102 tests/test_import_ban.py:65, FURB167 tests/test_locked_figures.py:25); CI does not run ruff. Local `.venv` editable install still points at the old path (machine state, not repo).
+
+**Definition of done:** truth gate, import ban, data contract and locked-figures tests pass (CI filter); full suite passes with the same count as baseline; no "131" left in src/ or tests/; no "not set on this repository" left in ci.yml.
+
 ### Next arc — Option B estimators: observed-only dip + transfer (tools 1c/1d)
 
 Post-event pantry-load **dip** and sibling-delta **transfer**, estimable from
@@ -548,3 +567,10 @@ check again.
 - **Top concerns:** (1) CRITICAL — cost/coverage mismatch in `common.assemble`: an event's net margin sums only its estimable store-weeks, but ROI and `lost_money` compare it to the event's FULL `accrued_cost`. Method 1 covers only 74% of promoted units (3,585 of 5,122 estimable events partial; 1,195 under 50% row coverage), so it charges ~26% of spend with zero margin: pro-rating cost by covered units moves M1 lost-money 2,470 -> ~1,491 and portfolio ROI 1.18 -> ~1.58 (M0: 2,170 -> ~2,019, ROI 1.38 -> ~1.43). This skews the live headline ("2,170 of 5,735 lost money") and the M0-vs-M1 toggle; no spec line or test covers it (estimators.md 2.2/2.6). Fix: scale cost to covered volume (or report only fully covered events), log as a re-run, add a test. (2) IMPORTANT — local `.venv` editable install still points at the old `projects/active/...` path, so `pytest` fails to collect 8 test modules (ModuleNotFoundError: incrementality) until `pip install -e ".[dev]"` is re-run; with PYTHONPATH=src all 84 tests pass (5m50s). (3) IMPORTANT — PLAN.md Goal/Tasks still describe Arc 2 (Event Anatomy, "all 131"); Arc 3 is done and the Option B arc is not opened. (4) IMPORTANT — ci.yml's missing-secret error tells you to add PROMO_RESPONSE_READ to this repo's Actions secrets, contradicting the org-level secrets rule. Nice: stale "131 events" comments in common.py / ci.yml; build.sh step labels mix [1/4] and [3/5].
 - **Action taken:** Audit only — no fixes this session. Manual security, code-quality and statistics pass replaced the automated /security-review, /ce:review and data-science-reviewer (not available). Live site matches HEAD (CI green 2026-09-05; live headline 2,170 of 5,735 matches local artifact).
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve due batch; was due 2026-12-22)
+- **What was reviewed:** workflow files, code comments, CI workflow, tests (CI filter + full suite), git history for secrets (gitleaks: none), manual security pass, ce-code-review (5 reviewers), data review of the open cost/coverage finding.
+- **What was fixed:** CI missing-token errors now name the org-level secret; build.sh step labels; stale "131 events" counts in code comments, CI comment and two test names; two lines brought in line with the 2026-12-03 truth ruling; accuracy page scope line names the phantom events with spend (needs Max's copy check); CI pin-history comment. Branch `claude/improve-2026-12-16`, local only.
+- **Deferred:** CRITICAL cost/coverage mismatch in `common.assemble` (owner ruling, moves the headline); stale counts in `docs/estimators.md` (pre-registered spec) and CLAUDE.md; two ruff findings under ruff 0.17.7 in test files (CI does not run ruff).
+- **Next review:** 2027-01-13

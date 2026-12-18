@@ -50,7 +50,7 @@ def test_money_is_integer_cents(result):
 # --- estimability, its reason, and the coverage contrast (spec 3.5, 3.6) -----
 
 
-def test_all_131_present_and_129_estimable(result):
+def test_every_event_present_and_n_estimable_pinned(result):
     ev = result.events
     assert len(ev) == 5636
     assert result.portfolio["n_estimable"] == 4818

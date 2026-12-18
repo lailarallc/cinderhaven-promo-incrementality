@@ -1323,6 +1323,24 @@ project-specific choices on top of it.]
 
 ---
 
+### 2026-12-16 — /improve pass: safe defaults taken for the owner (batch run, no questions)
+
+- **Date:** 2026-12-16
+- **Decision:** Leave the cost/coverage mismatch in `common.assemble` unfixed and list it under Needs you; fix only text, comments and test names in this pass.
+- **Why:** The fix (pro-rate accrued cost to covered volume, or report fully covered events only) moves the live headline ("2,137 of 5,484 lost money") and portfolio ROI, M1 most. A change that moves a first-order figure is the owner's ruling, and it must land as a logged re-run with its own test, not inside a cleanup pass. Open since the 2026-09-23 audit.
+- **Scope:** this pass (branch `claude/improve-2026-12-16`).
+
+- **Decision:** Reword the accuracy page's scope line to "including the phantom events that carry trade spend" (was "phantom events included"), and hold it for Max's copy check before merge.
+- **Why:** Two HANDOFF entries (2026-12-03) recommended it: the 5,493 are 5,216 executed + 154 unplanned + 123 phantom events with spend; the 126 phantom events with no spend are not counted. Wording only, figures unchanged, reversible. Copy is audited before deploy, and this branch is local only.
+- **Scope:** `web/src/routes/accuracy/+page.svelte`.
+
+- **Decision:** Leave stale event counts in `docs/estimators.md`, `CLAUDE.md` and the older PLAN.md requirements text as they are.
+- **Why:** `docs/estimators.md` is the pre-registered method spec; rewording a pre-registered document after the fact weakens the evidence it exists to give. CLAUDE.md and the PLAN requirements describe the v0.1 generation they were written against. Code comments and test names, which claim to describe current behavior, were fixed.
+- **Scope:** this pass.
+- **Do not:** treat this as permission to edit `docs/estimators.md` or `docs/accuracy-spec.md` in a cleanup pass; spec changes go through a logged amendment.
+
+---
+
 ## Output Formats
 
 [Decisions about deliverable formats, structure, organization]

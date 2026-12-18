@@ -49,7 +49,7 @@ def test_net_margin_and_cost_are_integer_cents(result):
 # --- estimability and its labels (spec 2.2) ---------------------------------
 
 
-def test_all_131_events_present_with_129_estimable(result):
+def test_every_event_present_and_n_estimable_pinned(result):
     ev = result.events
     assert len(ev) == 5636
     assert result.portfolio["n_events"] == 5636
