@@ -10,6 +10,9 @@ requires-python = ">=3.11"
 # pinned. An accuracy number is meaningless without knowing which data
 # generation it scored against — see DECISIONS.md.
 #
+# f18cd42 = v0.7.1 (2026-12-18): the stricter truth gate and a wording fix. Its three
+# data artifacts are byte-identical to v0.7.0, so it is not truth-moving (no re-score).
+#
 # ff596fe = v0.7.0 (2026-11-04), the ASSORTMENT epoch: 9 launches and 8 exits
 # (seed 42, measured from scan presence: 6 incumbents + 2 launches exit).
 # Assortment volume is routed through baseline_units (launch cannibalization =
@@ -22,10 +25,10 @@ requires-python = ">=3.11"
 # Prior pins: 820e193 = v0.6.2 (docs-only, no re-score); bdb08c6 = v0.6.1 (the
 # two-epoch calendar-density + commercial-dynamics jump from v0.4.0, 6399990).
 #
-# Resolve the pin with `git rev-parse v0.7.0^{commit}` — NOT `git rev-parse
-# v0.7.0`, which returns the annotated tag object.
+# Resolve the pin with `git rev-parse v0.7.1^{commit}` — NOT `git rev-parse
+# v0.7.1`, which returns the annotated tag object.
 dependencies = [
-    "cinderhaven-promo-response @ git+https://github.com/lailarallc/cinderhaven-promo-response@ff596fe4599c3e6ab82451683bd13f36f22298a2",
+    "cinderhaven-promo-response @ git+https://github.com/lailarallc/cinderhaven-promo-response@f18cd42f01e5dbf6644a6b6224aa8343716656e0",
 ]
 
 # Local iteration off a working tree is a hand-run command, never a manifest

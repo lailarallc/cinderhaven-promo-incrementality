@@ -1353,6 +1353,9 @@ project-specific choices on top of it.]
 - **Blocks the merge:** page copy that the new figures contradict. Method 1 now shows fewer losses and a higher ROI than Method 0, so "the most forgiving measure available", "the stricter, concurrent test" and "how much the naive pre-period read flatters" on the Scorecard are no longer supported. Copy left as is for Max. The case study (lailara-website `src/app/work/lift-math/page.tsx`) also quotes 2,137 of 5,484, 1.19x and 2,333, and says Method 1 makes the picture darker; it must change in step with the deploy.
 - **Copy drafted, owner's request 2026-12-18 (same branch, same audit):** the Scorecard lede drops "most forgiving", "stricter" and "flatters", and states under both methods that both over-credit and that 63.3% really lost money. This widens the 2026-12-01 scope (accuracy page only) to the Scorecard; the figure is still whole-book, read from `lockedFigures.js`. The case study changes sit on a draft PR in lailara-website and ship in step with this one.
 - **The gap to 63.3% is not all over-credited lift:** that total also counts the post-promotion dip and sibling transfer, which neither method estimates (the observed-attribution rule reads 0.4307, entry 2026-12-01). The copy says so in one clause. The denominators differ too: 5,493 events with spend for truth, 5,484 and 4,818 estimable events for the methods.
+- **Audit answers, 2026-12-18.** (1) Net margin does not move because trade cost is not in it: it is incremental units x (wholesale - COGS), and cost is only the number it is divided by or compared with. Recomputed from units and unit margin alone it equals the published total to the cent. The top tenth share is therefore unchanged: Method 0 59.061% live and re-run ($2,539,957.53 of $4,300,601.20, 548 events). (2) Method 1 finds fewer losses because its baseline is lower, not because it scores different events: on the 4,748 events both score, 1,360 lost against 1,693. On the identical 224,143 store-weeks the true no-promotion volume is 2,195,452 units; Method 0 says 2,047,608 and Method 1 says 1,925,263.
+- **Cause, measured as a diagnostic only:** Method 1 takes the median comparable store, and store sales are skewed, so the median sits below the mean. The same comparables averaged give bias +10.7% (was +27.6%) and 1,828 of 4,818 lost (was 1,386). Not adopted: Method 1 was fixed before scoring, and switching now because it scores better is post-hoc tuning. A mean-based method would be a new, pre-registered Method 2.
+- **How much of the gap is over-credited lift:** on identical store-weeks and cost (4,542 events), counting only true promo-week lift, 44.0% lost, against 35.7% for Method 0 and 28.7% for Method 1. The rest of the way to 63.3% is mostly the dip and sibling transfer; the event groups also differ.
 - **Do not:** change the pro-rating rule to move these figures toward truth; that is tuning after scoring.
 
 ---
@@ -1377,3 +1380,9 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+### 2026-12-18 — Re-pin to v0.7.1 (f18cd42). Not truth-moving, so no re-score.
+- **Decision (owner):** pin `cinderhaven-promo-response` v0.7.1 instead of v0.7.0 (ff596fe).
+- **Why:** v0.7.1 carries the stricter truth gate and a wording fix to its criterion 12. Its three data artifacts are byte-identical to v0.7.0.
+- **Checked:** the whole pipeline run on both pins gives the same `skeleton`, `scorecard`, `accuracy` and `anatomy-manifest` values. Only `package_version` differs.
+- **Scope:** `pyproject.toml`, `lockedFigures.js`, the contract test, README. Entries that describe the v0.7.0 re-run keep that version: it is when the scoring happened.

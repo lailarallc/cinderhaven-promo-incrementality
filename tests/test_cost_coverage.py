@@ -89,3 +89,16 @@ def test_both_methods_compare_margin_and_cost_over_the_same_units(result):
     assert pf["n_lost_money"] == int(lost.sum())
     assert pf["covered_spend_cents"] == int(est["covered_cost_cents"].sum())
     assert pf["portfolio_roi"] == pf["net_incremental_margin_cents"] / pf["covered_spend_cents"]
+
+
+def test_method1_finds_fewer_losses_because_its_baseline_is_lower():
+    # The Scorecard says this in words. Same store-weeks for both methods, so the gap is
+    # the baseline and not which promotions each one could score.
+    r0, r1 = method0.estimate(), method1.estimate()
+    key = ["promo_id", "store_id", "week_ending"]
+    shared = r0.rows.merge(r1.rows, on=key, suffixes=("_0", "_1"))
+    assert shared["baseline_units_1"].sum() < shared["baseline_units_0"].sum()
+
+    e0, e1 = (r.events[r.events["estimable"]].set_index("promo_id") for r in (r0, r1))
+    both = e0.index.intersection(e1.index)
+    assert e1.loc[both, "lost_money"].sum() < e0.loc[both, "lost_money"].sum()

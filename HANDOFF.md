@@ -893,6 +893,18 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 
 ---
 
+## 2026-12-18 13:30
+
+**What changed:** The data package is pinned at v0.7.1 (`f18cd42`), up from v0.7.0.
+
+**Why:** The stricter truth gate was finished upstream but never released. Owner ruling, 2026-12-18.
+
+**State:** Every figure is identical on both pins; only the version stamp changes. Merge redeploys liftmath.lailarallc.com.
+
+**Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage (see the 12:20 entry).
+
+---
+
 ## 2026-12-18 13:40
 
 **What changed:** Scorecard copy redrafted on the cost re-run branch to match the corrected figures
@@ -902,5 +914,17 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** Draft PR #12, NOT merged, NOT deployed. Site builds; checked at 1440 and 375 px. Case study copy is on a lailara-website draft PR.
 
 **Next:** Max audits numbers and wording together. On the owner's yes, merge this first, then the case study PR.
+
+---
+
+## 2026-12-18 14:34
+
+**What changed:** Draft PR #12 answers the three audit points and is merged up to main (data package v0.7.1)
+
+**Why:** Owner asked for proof of the 59% line, one sentence on why Method 1 finds fewer losses, and plainer wording for the true figure.
+
+**State:** NOT merged to main, NOT deployed. Every event figure is identical on v0.7.0 and v0.7.1. The 16 affected tests pass on v0.7.1; the full 102 last ran on v0.7.0, before one test was added. Evidence: DECISIONS 2026-12-18.
+
+**Next:** Max audits PR #12 and lailara-website PR #64 together, then the owner says yes or no.
 
 ---

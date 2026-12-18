@@ -122,9 +122,9 @@
 	// Whole-book truth, quoted from the data package (scope on the accuracy page). Shown
 	// under both methods so neither estimate reads as the answer.
 	const truthText =
-		' Both methods over-credit promotions, and neither counts the dip that follows or the sales taken from sibling items. Against known truth, ' +
+		' Both methods over-credit promotions, and neither counts the dip that follows or the sales taken from sibling items. In this simulated data the real answer is known: ' +
 		(100 * lockedTruth.share_lost_money).toFixed(1) +
-		'% really lost money.';
+		'% of promotions lost money.';
 
 	const ledeText = $derived(
 		selected === 'method0'
@@ -141,7 +141,10 @@
 					count(active.n_estimable) +
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar.' + truthText
+					' on the dollar. ' +
+					// Held by tests/test_cost_coverage.py: if this stops being true, that fails.
+					'It finds fewer losses than Method 0 because it sets expected sales too low: it takes the middle comparable store, which sells less than the average one, so promotions get credit for sales that would have happened anyway.' +
+					truthText
 	);
 
 	// Chart tiers: counts precomputed in the artifact (Option B); labels + colors here.

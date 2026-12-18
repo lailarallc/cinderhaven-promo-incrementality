@@ -6,8 +6,8 @@
 // commit pyproject.toml pins. tests/test_locked_figures.py recomputes them from the
 // pinned package and fails if they drift, so a pin bump cannot leave them stale.
 export const lockedTruth = {
-	package_version: '0.7.0',
-	package_commit: 'ff596fe',
+	package_version: '0.7.1',
+	package_commit: 'f18cd42',
 	seed: 42,
 	n_events: 5493,
 	share_lost_money: 0.6334,
