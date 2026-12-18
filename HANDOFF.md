@@ -880,3 +880,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage. Pro-rate it as a logged re-run with a test; Max audits before it goes live.
 
 ---
+
+## 2026-12-18 13:11
+
+**What changed:** Cost re-run on branch claude/cost-coverage-rerun-2026-12-18: each promotion is charged only for the units a method scored
+
+**Why:** Margin covered the scored store-weeks while cost covered the whole event. Owner approved the re-run 2026-12-18 (NEEDS-YOU #126).
+
+**State:** NOT merged, NOT deployed; the live site still shows 2,137 of 5,484. 102 tests pass, site builds. Method 0: 1,966 of 5,484, ROI 1.49. Method 1: 1,386 of 4,818, ROI 1.63. Error figures unchanged.
+
+**Next:** Max audits the DECISIONS 2026-12-18 entry, then rules on the Method 1 "stricter" copy here and in the Lift Math case study before any merge.
+
+---
