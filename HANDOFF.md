@@ -868,3 +868,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 3. Merge `claude/improve-2026-12-16` (merging deploys liftmath.lailarallc.com).
 
 **Next:** the three items above. Then Option B (dip + transfer estimators).
+
+## 2026-12-18 12:20
+
+**What changed:** Accuracy page scope line reworded: including the phantom events that carry trade spend.
+
+**Why:** 126 phantom events with no spend are not counted. Owner approved 2026-12-18 (NEEDS-YOU #126).
+
+**State:** 95 of 95 tests pass on this branch. No figure changed. Merge redeploys liftmath.lailarallc.com.
+
+**Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage. Pro-rate it as a logged re-run with a test; Max audits before it goes live.
+
+---
