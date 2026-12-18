@@ -892,3 +892,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Max audits the DECISIONS 2026-12-18 entry, then rules on the Method 1 "stricter" copy here and in the Lift Math case study before any merge.
 
 ---
+
+## 2026-12-18 13:40
+
+**What changed:** Scorecard copy redrafted on the cost re-run branch to match the corrected figures
+
+**Why:** The old lines called Method 0 the most forgiving and Method 1 the stricter test; the corrected figures contradict both. Owner asked for the draft 2026-12-18.
+
+**State:** Draft PR #12, NOT merged, NOT deployed. Site builds; checked at 1440 and 375 px. Case study copy is on a lailara-website draft PR.
+
+**Next:** Max audits numbers and wording together. On the owner's yes, merge this first, then the case study PR.
+
+---

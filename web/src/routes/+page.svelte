@@ -12,6 +12,7 @@
 
 	import scorecard from '$lib/data/scorecard.json';
 	import { dollars, roiText, pct, count } from '$lib/format.js';
+	import { lockedTruth } from '$lib/lockedFigures.js';
 	import { FILTER_KEYS, parseFilters, matches, anyActive } from '$lib/filters.js';
 	import { retailerLabel, byRetailerLabel } from '$lib/displayLabels.js';
 
@@ -118,18 +119,29 @@
 	const active = $derived(portfolios[selected]);
 	const other = $derived(portfolios[otherKey]);
 
+	// Whole-book truth, quoted from the data package (scope on the accuracy page). Shown
+	// under both methods so neither estimate reads as the answer.
+	const truthText =
+		' Both methods over-credit promotions, and neither counts the dip that follows or the sales taken from sibling items. Against known truth, ' +
+		(100 * lockedTruth.share_lost_money).toFixed(1) +
+		'% really lost money.';
+
 	const ledeText = $derived(
 		selected === 'method0'
-			? 'Method 0 is the most forgiving measure available: each promotion judged against the eight weeks before it. Even so, ' +
+			? 'Method 0 judges each promotion against the eight weeks before it. By that measure, ' +
 					count(active.n_lost_money) +
 					' of ' +
 					count(active.n_estimable) +
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.'
-			: 'Method 1 judges each promotion against comparable stores that didn’t run it: the stricter, concurrent test Method 0 is blind to. It clears ' +
+					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.' + truthText
+			: 'Method 1 judges each promotion against comparable stores that didn’t run it, in the same weeks. By that measure, ' +
+					count(active.n_lost_money) +
+					' of ' +
+					count(active.n_estimable) +
+					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar. Toggle to Method 0 to see how much the naive pre-period read flatters the same promotions.'
+					' on the dollar.' + truthText
 	);
 
 	// Chart tiers: counts precomputed in the artifact (Option B); labels + colors here.
