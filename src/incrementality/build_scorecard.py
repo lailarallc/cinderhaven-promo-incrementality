@@ -20,7 +20,8 @@ import pandas as pd
 
 from incrementality import method0, method1
 
-SCHEMA = "scorecard/v3"  # v3: split summary (imported) + full events (fetched), Option B
+# v4 (2026-12-18): ROI and lost_money use covered_cost_cents (estimators.md §2.6 amendment).
+SCHEMA = "scorecard/v4"  # v3: split summary (imported) + full events (fetched), Option B
 
 # <repo>/src/incrementality/build_scorecard.py -> <repo>
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -75,6 +76,8 @@ _METHOD_FIELDS = {
     "exclusion_reason": _str,
     "n_stores_estimable": _int,
     "net_margin_cents": _int,
+    "covered_cost_cents": _int,
+    "covered_unit_share": _float,
     "roi": _float,
     "lost_money": _bool,
     "subsidized_cost_share": _float,

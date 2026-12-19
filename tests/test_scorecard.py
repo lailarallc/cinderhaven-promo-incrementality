@@ -1,4 +1,4 @@
-"""ROI Scorecard artifact (scorecard/v3) — split schema, NA->null, determinism.
+"""ROI Scorecard artifact (scorecard/v4) — split schema, NA->null, determinism.
 
 The artifact is the seam between the Python pipeline and the front end (PLAN.md
 names it the highest-risk seam). Option B (DECISIONS 2026-08-27) splits it: the
@@ -23,6 +23,7 @@ PORTFOLIO_KEYS = {
     "n_estimable",
     "n_lost_money",
     "total_accrued_spend_cents",
+    "covered_spend_cents",
     "net_incremental_margin_cents",
     "portfolio_roi",
 }
@@ -44,6 +45,8 @@ METHOD0_KEYS = {
     "exclusion_reason",
     "n_stores_estimable",
     "net_margin_cents",
+    "covered_cost_cents",
+    "covered_unit_share",
     "roi",
     "lost_money",
     "subsidized_cost_share",
@@ -81,7 +84,7 @@ def records():
 
 
 def test_artifact_has_the_declared_schema_and_top_level_keys(payload):
-    assert payload["schema"] == "scorecard/v3"
+    assert payload["schema"] == "scorecard/v4"
     assert set(payload) == {"schema", "package_version", "portfolios", "summary", "first_page"}
     assert payload["package_version"] == pr.__version__
 

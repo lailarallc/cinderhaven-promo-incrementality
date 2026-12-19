@@ -881,6 +881,18 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 
 ---
 
+## 2026-12-18 13:11
+
+**What changed:** Cost re-run on branch claude/cost-coverage-rerun-2026-12-18: each promotion is charged only for the units a method scored
+
+**Why:** Margin covered the scored store-weeks while cost covered the whole event. Owner approved the re-run 2026-12-18 (NEEDS-YOU #126).
+
+**State:** NOT merged, NOT deployed; the live site still shows 2,137 of 5,484. 102 tests pass, site builds. Method 0: 1,966 of 5,484, ROI 1.49. Method 1: 1,386 of 4,818, ROI 1.63. Error figures unchanged.
+
+**Next:** Max audits the DECISIONS 2026-12-18 entry, then rules on the Method 1 "stricter" copy here and in the Lift Math case study before any merge.
+
+---
+
 ## 2026-12-18 13:30
 
 **What changed:** The data package is pinned at v0.7.1 (`f18cd42`), up from v0.7.0.
@@ -890,5 +902,53 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **State:** Every figure is identical on both pins; only the version stamp changes. Merge redeploys liftmath.lailarallc.com.
 
 **Next:** CRITICAL, still open: common.assemble charges full cost against partial coverage (see the 12:20 entry).
+
+---
+
+## 2026-12-18 13:40
+
+**What changed:** Scorecard copy redrafted on the cost re-run branch to match the corrected figures
+
+**Why:** The old lines called Method 0 the most forgiving and Method 1 the stricter test; the corrected figures contradict both. Owner asked for the draft 2026-12-18.
+
+**State:** Draft PR #12, NOT merged, NOT deployed. Site builds; checked at 1440 and 375 px. Case study copy is on a lailara-website draft PR.
+
+**Next:** Max audits numbers and wording together. On the owner's yes, merge this first, then the case study PR.
+
+---
+
+## 2026-12-18 14:34
+
+**What changed:** Draft PR #12 answers the three audit points and is merged up to main (data package v0.7.1)
+
+**Why:** Owner asked for proof of the 59% line, one sentence on why Method 1 finds fewer losses, and plainer wording for the true figure.
+
+**State:** NOT merged to main, NOT deployed. Every event figure is identical on v0.7.0 and v0.7.1. The 16 affected tests pass on v0.7.1; the full 102 last ran on v0.7.0, before one test was added. Evidence: DECISIONS 2026-12-18.
+
+**Next:** Max audits PR #12 and lailara-website PR #64 together, then the owner says yes or no.
+
+---
+
+## 2026-12-18 15:31
+
+**What changed:** "Net margin" now reads "incremental margin, before trade spend" on the Scorecard and event pages, and the Scorecard says "63.3% of 5,493 promotions"
+
+**Why:** Audit ruling 2026-12-18: "net margin" reads as after trade cost, and the three percentages cover different sets of promotions. No data key or figure changed.
+
+**State:** Draft PR #12, NOT merged, NOT deployed. Full Python suite on the merged branch with data package v0.7.1: 103 of 103 passed. The regenerated scorecard is identical to the last one: 1,966 of 5,484 at 1.49, 1,386 of 4,818 at 1.63. Checked at 1440 and 375 px; below about 890 px the ranked table scrolls sideways in its own box.
+
+**Next:** Wait for the owner's yes. Merge this first, then lailara-website PR #64.
+
+---
+
+## 2026-12-18 16:10
+
+**What changed:** Draft PR #12 has the four review fixes to the copy, and a note where a method scored under half of a promotion
+
+**Why:** An independent review found the wording overstated the cause, the spend note was out of date, and the event page described its bars wrongly. Owner approved all of it 2026-12-18.
+
+**State:** NOT merged, NOT deployed. Page text and markers only, no figure changed. Site builds; checked at 1440 and 375 px. Python suite not rerun: no Python file changed since 103 of 103 passed.
+
+**Next:** Owner's yes. Then merge this first, confirm it live, then lailara-website PR #64.
 
 ---

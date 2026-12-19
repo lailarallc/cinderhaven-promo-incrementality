@@ -187,13 +187,19 @@
 		<!-- Margin and accrued cost alongside. -->
 		<dl class="stats">
 			<div>
-				<dt>Net incremental margin</dt>
+				<dt>Incremental margin, before trade spend</dt>
 				<dd>{dollars(m.net_margin_cents)}</dd>
 			</div>
 			<div>
 				<dt>Accrued trade cost</dt>
 				<dd>{dollars(m.accrued_cost_cents)}</dd>
 			</div>
+			{#if m.covered_unit_share < 1}
+				<div>
+					<dt>Cost of scored volume</dt>
+					<dd>{dollars(m.covered_cost_cents)}</dd>
+				</div>
+			{/if}
 			<div>
 				<dt>Return on spend</dt>
 				<dd class:neg={m.lost_money}>{roiText(m.roi)}</dd>
@@ -203,9 +209,18 @@
 				<dd>{pct(m.subsidized_cost_share)}{#if m.baseline_exceeds_promoted}<sup class="mark">†</sup>{/if}</dd>
 			</div>
 		</dl>
+		{#if m.covered_unit_share < 1}
+			<p class="give-note">
+				This method could score {(100 * m.covered_unit_share).toFixed(1)}% of the promoted units, so
+				the margin is compared with the same share of the cost.
+				{#if m.covered_unit_share < 0.5}
+					That is under half of this promotion’s units. Treat its return as rough.
+				{/if}
+			</p>
+		{/if}
 		<p class="give-note">
-			Giveaway share is measured over complying stores only, while the bars show all promoted
-			volume, so dividing the two bars above will not reproduce it exactly.
+			Giveaway share is measured over complying stores only, while the bars show all the
+			promoted volume this method could score, so dividing the two bars above will not reproduce it exactly.
 		</p>
 		{#if m.baseline_exceeds_promoted}
 			<p class="dip-note">
@@ -240,7 +255,7 @@
 
 	<a class="accuracy-link" href="/accuracy">
 		<span class="accuracy-link-lead">How wrong is this estimate?</span>
-		<span class="accuracy-link-sub">The error against known truth lives in the accuracy view, never on this page. →</span>
+		<span class="accuracy-link-sub">The error against the real answer in this simulated data lives in the accuracy view, never on this page. →</span>
 	</a>
 </div>
 

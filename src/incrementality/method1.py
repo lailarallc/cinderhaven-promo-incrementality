@@ -31,6 +31,7 @@ from incrementality.common import (
     PRE_PERIOD_WEEKS,
     assemble,
     attach_margin_cents,
+    event_promoted_units,
 )
 
 METHOD_LABEL = "Method 1 — comparable-store"
@@ -403,7 +404,7 @@ def estimate():
         ]
     ]
 
-    result = assemble(events, rows, METHOD_LABEL, EXCLUSION_REASON)
+    result = assemble(events, rows, event_promoted_units(delta), METHOD_LABEL, EXCLUSION_REASON)
     # Carried into the artifact: null for non-estimable events, else in [0, 1].
     result.events["match_relaxed_share"] = pd.array(
         result.events["promo_id"].map(relaxed_share), dtype="Float64"

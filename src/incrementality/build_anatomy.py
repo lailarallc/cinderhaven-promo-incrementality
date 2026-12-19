@@ -24,7 +24,8 @@ import pandas as pd
 
 from incrementality import method0, method1
 
-SCHEMA = "anatomy/v2"  # v2: per-event slices + manifest (Option B), was monolithic v1
+# v3 (2026-12-18): adds covered cost, the ROI denominator (estimators.md §2.6 amendment).
+SCHEMA = "anatomy/v3"  # v2: per-event slices + manifest (Option B), was monolithic v1
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 # Per-event slices served statically at /anatomy/<promo_id>.json (Option B, DECISIONS
@@ -113,6 +114,8 @@ def _method_block(result, volumes):
             "net_incremental_units": net,
             "net_margin_cents": _int(ev["net_margin_cents"]),
             "accrued_cost_cents": _int(ev["accrued_cost_cents"]),
+            "covered_cost_cents": _int(ev["covered_cost_cents"]),
+            "covered_unit_share": _float(ev["covered_unit_share"]),
             "roi": _float(ev["roi"]),
             "lost_money": _bool(ev["lost_money"]),
             "subsidized_cost_share": _float(ev["subsidized_cost_share"]),

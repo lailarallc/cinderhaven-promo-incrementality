@@ -12,6 +12,7 @@
 
 	import scorecard from '$lib/data/scorecard.json';
 	import { dollars, roiText, pct, count } from '$lib/format.js';
+	import { lockedTruth } from '$lib/lockedFigures.js';
 	import { FILTER_KEYS, parseFilters, matches, anyActive } from '$lib/filters.js';
 	import { retailerLabel, byRetailerLabel } from '$lib/displayLabels.js';
 
@@ -118,18 +119,36 @@
 	const active = $derived(portfolios[selected]);
 	const other = $derived(portfolios[otherKey]);
 
+	// Whole-book truth, quoted from the data package (scope on the accuracy page). Shown
+	// under both methods so neither estimate reads as the answer.
+	const truthText =
+		' Both methods over-credit promotions, and neither counts the dip that follows or the sales taken from sibling items. In this simulated data the real answer is known: ' +
+		(100 * lockedTruth.share_lost_money).toFixed(1) +
+		'% of ' +
+		count(lockedTruth.n_events) +
+		' promotions lost money.';
+
 	const ledeText = $derived(
 		selected === 'method0'
-			? 'Method 0 is the most forgiving measure available: each promotion judged against the eight weeks before it. Even so, ' +
+			? 'Method 0 judges each promotion against the eight weeks before it. By that measure, ' +
 					count(active.n_lost_money) +
 					' of ' +
 					count(active.n_estimable) +
 					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the net margin.'
-			: 'Method 1 judges each promotion against comparable stores that didn’t run it: the stricter, concurrent test Method 0 is blind to. It clears ' +
+					' on the dollar, and the return is uneven: the top tenth of events produce ' + summary.net_margin_top_decile_share.method0 + '% of the incremental margin, before trade spend.' + truthText
+			: 'Method 1 judges each promotion against comparable stores that didn’t run it, in the same weeks. By that measure, ' +
+					count(active.n_lost_money) +
+					' of ' +
+					count(active.n_estimable) +
+					' didn’t pay back. The portfolio clears ' +
 					roiText(active.portfolio_roi) +
-					' on the dollar. Toggle to Method 0 to see how much the naive pre-period read flatters the same promotions.'
+					' on the dollar. ' +
+					// tests/test_cost_coverage.py holds the fewer losses and the lower baseline; the
+					// middle-store cause is measured in DECISIONS 2026-12-18. Not run in CI.
+					// Re-check both on any re-score.
+					'It finds fewer losses than Method 0 mainly because it sets expected sales even lower: it takes the middle comparable store, which usually sells less than the average one, so promotions get credit for sales that would have happened anyway.' +
+					truthText
 	);
 
 	// Chart tiers: counts precomputed in the artifact (Option B); labels + colors here.
@@ -176,6 +195,12 @@
 	// percentage. Scan-funded phantoms accrue nothing, so their $0 spend and noisy
 	// negative margin need a word (shared across methods).
 	const isZeroPhantom = (e) => e.plan_status === 'phantom' && e.accrued_cost_cents === 0;
+	// Low coverage: the totals hold without these events, but one event's ROI resting on
+	// under half its units is rough. Disclosed, never filtered out (DECISIONS 2026-12-18).
+	const isLowCoverage = (m) => m.estimable && m.roi !== null && m.covered_unit_share < 0.5;
+	const hasLowCoverage = $derived(
+		ranked.some((e) => isLowCoverage(e[selected]) || isLowCoverage(e[otherKey]))
+	);
 	const hasNetDip = $derived(ranked.some((e) => e[selected].baseline_exceeds_promoted));
 	const hasZeroPhantom = $derived(ranked.some(isZeroPhantom));
 </script>
@@ -188,11 +213,11 @@
 	     count is exactly what went stale in this page's own lede. -->
 	<meta
 		property="og:description"
-		content="Trade-promotion incrementality, scored against known truth. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}, and the estimator's own error is on the page."
+		content="Trade-promotion incrementality, scored against the real answer in this simulated data. {count(active.n_lost_money)} of {count(active.n_estimable)} promotions lost money under {METHOD_SHORT[selected]}, and the estimator's own error is on the page."
 	/>
 	<meta
 		name="description"
-		content="Portfolio trade spend, net incremental margin, and how many promotions did not pay back, under two baseline methods, both scored against known truth."
+		content="Portfolio trade spend, incremental margin before trade spend, and how many promotions did not pay back, under two baseline methods, both scored against the real answer in this simulated data."
 	/>
 </svelte:head>
 
@@ -225,12 +250,12 @@
 		<dl class="stats">
 			<div class="stat">
 				<dt>Trade spend</dt>
-				<dd>{dollars(active.total_accrued_spend_cents)}</dd>
-				<p class="stat-note">what these promotions actually cost, across the {count(active.n_estimable)} estimable events</p>
-				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.total_accrued_spend_cents)}</p>
+				<dd>{dollars(active.covered_spend_cents)}</dd>
+				<p class="stat-note">the cost of the volume this method could score, across the {count(active.n_estimable)} estimable events, out of {dollars(active.total_accrued_spend_cents)} accrued</p>
+				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.covered_spend_cents)}</p>
 			</div>
 			<div class="stat">
-				<dt>Net incremental margin</dt>
+				<dt>Incremental margin, before trade spend</dt>
 				<dd>{dollars(active.net_incremental_margin_cents)}</dd>
 				<p class="stat-note">manufacturer margin on incremental units</p>
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.net_incremental_margin_cents)}</p>
@@ -254,10 +279,11 @@
 		</section>
 
 		<p class="scope-note ll-measure">
-			Trade spend here is the scan-promoted event slice of the trade book: accrued cost on promo
-			events only. It excludes slotting, off-invoice allowances and deductions.
+			Trade spend here covers promotion events only. The figure above is the part of their
+			accrued cost that matches the volume this method could score. It excludes slotting and
+			deductions.
 			Promotions carry {spendCtx.promoted_volume_pct.toFixed(1)}% of volume, so the portfolio
-			totals hold up: trade spend is {spendCtx.spend_pct_of_total_revenue.toFixed(1)}% of total
+			totals hold up: the full accrued cost is {spendCtx.spend_pct_of_total_revenue.toFixed(1)}% of total
 			revenue and {spendCtx.spend_pct_of_promoted_revenue.toFixed(1)}% of promoted revenue, the
 			event-level promotion allowance, not the all-in trade figure that folds in slotting and
 			deductions this dataset does not carry.
@@ -294,7 +320,7 @@
 		<a class="accuracy-link" href="/accuracy">
 			<span class="accuracy-link-lead">How wrong are these numbers?</span>
 			<span class="accuracy-link-sub"
-				>See both methods scored against known truth: the error, by regime, including where
+				>See both methods scored against the real answer in this simulated data: the error, by regime, including where
 				it is large. →</span
 			>
 		</a>
@@ -302,7 +328,7 @@
 		<!-- Ranked event list for the active method, with the other method's ROI per
 		     row so the method delta is visible event by event. -->
 		<section class="ranked">
-			<h2 class="ranked-title">Every promotion, ranked by net margin</h2>
+			<h2 class="ranked-title">Every promotion, ranked by incremental margin, before trade spend</h2>
 			<p class="ranked-sub">
 				{count(active.n_estimable)} estimable events under {METHOD_SHORT[selected]}. Rows below
 				break-even (margin under spend) are marked in the ROI column.
@@ -314,7 +340,7 @@
 						{loadingFull ? 'Loading…' : `Show all ${count(active.n_estimable)} estimable events`}
 					</button>
 				{:else if !fullLoaded}
-					Showing the top {ranked.length} by net margin.
+					Showing the top {ranked.length} by incremental margin, before trade spend.
 					<button class="show-all" onclick={showAll} disabled={loadingFull}>
 						{loadingFull ? 'Loading…' : `Show all ${count(active.n_estimable)} estimable events`}
 					</button>
@@ -358,7 +384,7 @@
 						<tr role="row">
 							<th class="col-rank" scope="col" role="columnheader">#</th>
 							<th class="col-promo" scope="col" role="columnheader">Promotion</th>
-							<th class="col-num" scope="col" role="columnheader">Net margin</th>
+							<th class="col-num" scope="col" role="columnheader">Incremental margin, before trade spend</th>
 							<th class="col-num" scope="col" role="columnheader">Trade spend</th>
 							<th class="col-num" scope="col" role="columnheader">ROI</th>
 							<th class="col-num" scope="col" role="columnheader">{METHOD_SHORT[otherKey]} ROI</th>
@@ -384,14 +410,14 @@
 										>{retailerLabel(e.retailer_id)} · {e.sku} · {e.promo_type}</span
 									>
 								</td>
-								<td class="col-num" role="cell" data-label="Net margin">{dollars(e[selected].net_margin_cents)}</td>
-								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e.accrued_cost_cents)}</td>
+								<td class="col-num" role="cell" data-label="Incremental margin, before trade spend">{dollars(e[selected].net_margin_cents)}</td>
+								<td class="col-num" role="cell" data-label="Trade spend">{dollars(e[selected].covered_cost_cents)}</td>
 								<td class="col-num roi" role="cell" data-label="ROI" class:neg={e[selected].lost_money}
 									>{roiText(e[selected].roi)}{#if e[selected].baseline_exceeds_promoted}<sup class="mark"
 											>†</sup
-										>{/if}</td
+										>{/if}{#if isLowCoverage(e[selected])}<sup class="mark">§</sup>{/if}</td
 								>
-								<td class="col-num other-roi" role="cell" data-label="{METHOD_SHORT[otherKey]} ROI">{roiText(e[otherKey].roi)}</td>
+								<td class="col-num other-roi" role="cell" data-label="{METHOD_SHORT[otherKey]} ROI">{roiText(e[otherKey].roi)}{#if isLowCoverage(e[otherKey])}<sup class="mark">§</sup>{/if}</td>
 								<td class="col-num" role="cell" data-label="Giveaway">{pct(e[selected].subsidized_cost_share)}</td>
 							</tr>
 						{/each}
@@ -399,7 +425,7 @@
 				</table>
 			</div>
 
-			{#if hasNetDip || hasZeroPhantom}
+			{#if hasNetDip || hasZeroPhantom || hasLowCoverage}
 				<ul class="table-notes ll-measure">
 					{#if hasNetDip}
 						<li>
@@ -411,6 +437,12 @@
 						<li>
 							<span class="mark">‡</span> Scan-funded phantom: the promotion never ran, so nothing
 							accrued; the margin shown is estimation noise around zero.
+						</li>
+					{/if}
+					{#if hasLowCoverage}
+						<li>
+							<span class="mark">§</span> The method in that column scored under half of this
+							promotion’s units. Treat its ROI as rough.
 						</li>
 					{/if}
 				</ul>

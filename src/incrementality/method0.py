@@ -21,6 +21,7 @@ import cinderhaven_promo_response as pr
 from incrementality.common import (
     assemble,
     attach_margin_cents,
+    event_promoted_units,
     store_event_pre_period_velocity,
 )
 
@@ -79,4 +80,4 @@ def estimate():
     events, delta = pr.load()
     economics = pr.economics()
     rows = _row_estimates(events, delta, economics)
-    return assemble(events, rows, METHOD_LABEL, EXCLUSION_REASON)
+    return assemble(events, rows, event_promoted_units(delta), METHOD_LABEL, EXCLUSION_REASON)
