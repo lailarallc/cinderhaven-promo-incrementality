@@ -358,4 +358,22 @@ display-layer, determinism
 
 ---
 
+## 2026-12-18 - Two jobs on a new environment broke each other's data cache
+
+**What we tried:** running the full pytest suite and `scripts/build.sh` at the same time, in a new virtual environment.
+
+**Why it failed:** the first `pr.load()` in an environment generates the package's `.cache`. Both jobs wrote `promo_scan_delta.parquet.partial` at once, and Windows refused the rename (WinError 32). The build stopped and 11 tests in `test_accuracy.py` errored. A second run then stalled: one pytest run holds about 10 GB, and an audit session had two more running on a 16 GB machine.
+
+**What we tried instead:** filled the cache once in a single process (`load()` plus `load_truth()`), then ran the suite when no other pytest was running. 103 of 103 passed in 13 minutes.
+
+**Also:** the `.venv` in `active/cinderhaven-promo-incrementality` had data package v0.7.0, and its editable install points at that checkout. A plain run from a worktree could test the wrong package version or the wrong code. An environment installed from the worktree's own `pyproject.toml` avoids both.
+
+**Lesson:** before testing a worktree, check which checkout and which package version the environment resolves to. Fill the cache once before starting parallel jobs, and run one full suite at a time on this machine.
+
+**Status:** Worked around. The package's cache writer still has no lock.
+
+**Tags:** cache, concurrency, windows, venv, worktree, memory, pytest
+
+---
+
 [New entries get added here, most recent at the top]

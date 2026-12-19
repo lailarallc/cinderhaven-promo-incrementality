@@ -964,3 +964,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Owner decides on the tool video and two blog posts that still quote 2,137 of 5,484, 1.44x and 1.19x. Nothing changed there.
 
 ---
+
+## 2026-12-18 21:41
+
+**Started from:** The audit ruling on PR #12 and lailara-website PR #64 (labels, tests, the 63.3% count).
+
+**Did:** Wrap of the session that made those three fixes; both PRs are merged since. Logged the test-run collision in FAILURES.md.
+
+**State:** No code changed in this entry.
+
+**Next:** Unchanged: owner decides on the tool video and two blog posts that still quote 2,137 of 5,484, 1.44x and 1.19x.
+
+---
