@@ -952,3 +952,15 @@ cost/coverage mismatch in `common.assemble` (partial-coverage events charged ful
 **Next:** Owner's yes. Then merge this first, confirm it live, then lailara-website PR #64.
 
 ---
+
+## 2026-12-18 19:14
+
+**What changed:** Cost fix merged and live (PR #12, a870700)
+
+**Why:** Each promotion is now charged only for the units a method scored. Owner approved the merge 2026-12-18 after a separate Claude review; Max has not audited it.
+
+**State:** Live page checked under both methods: 1,966 of 5,484 at 1.49x, 1,386 of 4,818 at 1.63x, old totals gone. Full Python suite 103 of 103 on c81b989, data package v0.7.1.
+
+**Next:** Owner decides on the tool video and two blog posts that still quote 2,137 of 5,484, 1.44x and 1.19x. Nothing changed there.
+
+---
