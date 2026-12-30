@@ -251,19 +251,19 @@
 			<div class="stat">
 				<dt>Trade spend</dt>
 				<dd>{dollars(active.covered_spend_cents)}</dd>
-				<p class="stat-note">the cost of the volume this method could score, across the {count(active.n_estimable)} estimable events, out of {dollars(active.total_accrued_spend_cents)} accrued</p>
+				<p class="stat-note">Counted: the cost of the volume this method could score, across the {count(active.n_estimable)} estimable events, out of {dollars(active.total_accrued_spend_cents)} accrued</p>
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.covered_spend_cents)}</p>
 			</div>
 			<div class="stat">
 				<dt>Incremental margin, before trade spend</dt>
 				<dd>{dollars(active.net_incremental_margin_cents)}</dd>
-				<p class="stat-note">manufacturer margin on incremental units</p>
+				<p class="stat-note">Estimated: manufacturer margin on incremental units</p>
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {dollars(other.net_incremental_margin_cents)}</p>
 			</div>
 			<div class="stat stat--verdict">
 				<dt>Portfolio ROI</dt>
 				<dd>{roiText(active.portfolio_roi)}</dd>
-				<p class="stat-note">margin returned per dollar of spend</p>
+				<p class="stat-note">Estimated: margin returned per dollar of spend</p>
 				<p class="stat-delta">{METHOD_SHORT[otherKey]}: {roiText(other.portfolio_roi)}</p>
 			</div>
 		</dl>
