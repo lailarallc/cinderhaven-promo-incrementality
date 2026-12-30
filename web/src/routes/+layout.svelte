@@ -31,7 +31,7 @@
 	<footer class="lailara-footer">
 		<div class="lailara-footer-inner">
 			<p>
-				Built by <a href="https://lailarallc.com">Lailara LLC</a>: data hygiene and process hygiene.
+				Built by <a href="https://lailarallc.com">Lailara LLC</a>: data operations, data and process hygiene, and business intelligence. <a href="https://lailarallc.com/contact">Write to me</a>. <a href="https://lailarallc.com/work">See more examples</a>.
 			</p>
 			<p class="lailara-footer-cta">
 				<a href="https://lailarallc.com/work/lift-math">Read the Lift Math case study →</a>
